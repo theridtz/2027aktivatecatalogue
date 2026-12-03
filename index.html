@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKTIVATE School Programmes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confident almanac for school leaders: clear, warm, no hype.
+   IDEA   a deck of seven colour-block index cards: each card is a section, its programmes are filed beneath it.
+   PICTURE seven tilted R-D-P-A-L-C-E cards with generated block compositions; the planning brief rests on the deck.
+   COLOUR/TYPE white ground, near-black ink, seven flat card colours; Archivo Black display, Newsreader serif reading text, Archivo controls.
+   LAYOUT  centred masthead, sentence brief, results, start-here guide, then card folders (3/2/1 columns). */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#101010);--ink:light-dark(#111111,#f2f0ea);--mute:light-dark(#545454,#b8b4aa);
+ --line:light-dark(rgba(17,17,17,.14),rgba(255,255,255,.16));--line2:light-dark(rgba(17,17,17,.3),rgba(255,255,255,.34));
+ --card:light-dark(#ffffff,#191919);--soft:light-dark(#f5f4f0,#1a1a1a);
+ --ease:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1);
+ --disp:'Archivo Black','Arial Black',Impact,sans-serif;--ui:'Archivo',system-ui,sans-serif;--serif:'Newsreader',Georgia,'Times New Roman',serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:92px;scrollbar-gutter:stable}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:100;font:600 15px var(--ui)}
+.skip:focus{top:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto;border-radius:8px}
+.brand img{display:block;height:56px;width:auto}
+.brand.foot img{height:150px}
+.lg-d{display:none!important}
+:root[data-theme=dark] .lg-l{display:none!important}:root[data-theme=dark] .lg-d{display:block!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none!important}:root:not([data-theme=light]) .lg-d{display:block!important}}
+.nav nav{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-end;align-items:center}
+.nl{font:600 15px/1 var(--ui);text-decoration:none;padding:12px;border-radius:999px;display:inline-flex;align-items:center;white-space:nowrap;border:0;background:none;min-height:44px}
+.nl:hover{background:var(--soft)}
+.nl.sl{border:1.5px solid var(--ink)}
+.count{margin-left:8px;display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 13px/1 var(--ui);transition:transform .2s var(--ease)}
+.count.bump{transform:scale(1.25)}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,72px) 0 24px;text-align:center}
+.eyebrow{font:700 13px/1.3 var(--ui);letter-spacing:.06em;margin:0 0 18px}
+h1{font:400 clamp(38px,6vw,78px)/1 var(--disp);letter-spacing:-.01em;margin:0 auto 20px;max-width:17ch;text-wrap:balance}
+.lede{font-size:clamp(18px,1.9vw,21px);color:var(--mute);max-width:52ch;margin:0 auto;text-wrap:pretty}
+.lede .moments{display:block;color:var(--ink);font-style:italic;font-size:1.08em;margin-bottom:10px;text-wrap:balance}
+.deck{position:relative;height:214px;margin:36px auto -66px;max-width:1000px;display:flex;justify-content:center;pointer-events:none}
+.fan{pointer-events:auto;position:relative;z-index:1;flex:none;width:142px;height:196px;margin:0 -10px;border-radius:14px;border:0;padding:0;background:var(--c);color:var(--on);text-align:left;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06),0 16px 30px -18px rgba(0,0,0,.5);transform:translateY(var(--y)) rotate(var(--r));transition:transform .4s var(--ease),box-shadow .4s var(--ease);animation:deal .7s var(--ease) both;animation-delay:calc(var(--i)*60ms)}
+.fan .L{position:absolute;left:11px;top:40px;font:400 78px/1 var(--disp)}
+.fan .nm{position:absolute;left:12px;right:10px;top:10px;font:700 12.5px/1.2 var(--ui)}
+.fan .nm small{display:block;font-weight:500;opacity:.85}
+.fan .ar{position:absolute;right:0;bottom:0;width:100%;height:16%}
+.fan svg{display:block;width:100%;height:100%}
+@media (hover:hover) and (pointer:fine){.fan:hover{z-index:5;transform:translateY(calc(var(--y) - 46px)) rotate(0deg) scale(1.22);box-shadow:0 2px 0 rgba(0,0,0,.08),0 30px 50px -20px rgba(0,0,0,.55)}}
+.fan:focus-visible{z-index:5;transform:translateY(calc(var(--y) - 46px)) rotate(0deg) scale(1.22)}
+.fan:active{transform:translateY(calc(var(--y) - 14px)) rotate(var(--r)) scale(.98)}
+@keyframes deal{from{opacity:0;transform:translateY(60px) rotate(0)}}
+.strip{display:none}
+
+/* brief */
+.brief{position:relative;z-index:2;text-align:left;background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:clamp(22px,3.4vw,40px);box-shadow:0 30px 60px -40px rgba(0,0,0,.45);max-width:1040px;margin:0 auto}
+.sent{font:400 clamp(22px,2.7vw,32px)/1.75 var(--serif);margin:0}
+.f{display:inline}
+.f .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sel,.out{font:700 .86em/1.25 var(--ui);background:color-mix(in srgb,var(--ink) 5%,transparent);border:0;border-bottom:3px solid var(--ink);border-radius:8px 8px 2px 2px;padding:.12em 1.25em .12em .4em;transition:background .25s ease}
+.sel{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23777' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .4em center;background-size:.5em;cursor:pointer;max-width:100%}
+.sel:hover,.out:hover{background-color:color-mix(in srgb,var(--ink) 9%,transparent)}
+.out{display:block;width:100%;resize:none;overflow:hidden;padding:.25em .4em;margin:.15em 0 .2em;min-height:1.6em}
+.out::placeholder{color:var(--mute);font-weight:500}
+.flash{background-color:color-mix(in srgb,#C8F031 60%,transparent)!important}
+.err{color:#b3261e;font:600 15px var(--ui);margin:6px 0 0;min-height:1em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
+.chips>span{font:600 14px var(--ui);color:var(--mute);margin-right:4px}
+.chip{font:600 15px/1.2 var(--ui);padding:10px 16px;border-radius:999px;border:1.5px solid var(--line2);background:none;min-height:44px;text-align:left;transition:border-color .2s ease,transform .16s var(--ease)}
+.chip:hover{border-color:var(--ink)}.chip:active{transform:scale(.97)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1 var(--ui);padding:0 22px;min-height:52px;border-radius:999px;border:1.5px solid var(--ink);background:none;text-decoration:none;transition:transform .16s var(--ease),background-color .2s ease,color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg))}
+.btn.sec:hover{background:var(--soft)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:44px;font-size:15px;padding:0 16px}
+
+/* results */
+#results{padding:56px 0 8px}
+#results[hidden]{display:none}
+.rhead{display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;margin-bottom:22px}
+h2{font:400 clamp(32px,4.4vw,52px)/1.05 var(--disp);margin:0;text-wrap:balance}
+.badge{font:700 14px/1 var(--ui);padding:8px 12px;border-radius:999px;border:1.5px solid var(--ink);display:inline-flex;gap:8px;align-items:center}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.rsum{flex-basis:100%;margin:0;color:var(--mute);font-size:17px}
+.rsum a{font:600 15px var(--ui)}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rc{background:var(--card);border:1.5px solid var(--line2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.rc .top{background:var(--c);color:var(--on);padding:18px 20px 16px;position:relative;min-height:128px}
+.rc .top .ar{position:absolute;right:0;top:0;bottom:0;width:36%}
+.rc .top .ar svg{width:100%;height:100%;display:block}
+.rc .top .k{font:700 14px/1.3 var(--ui);max-width:60%}
+.rc h3{font:400 24px/1.08 var(--disp);margin:10px 0 0;max-width:62%}
+.rc .bd{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.rc .st{font:italic 400 17px/1.4 var(--serif);margin:0}
+.rc dl{margin:0;display:grid;gap:10px}
+.rc dt{font:700 14px/1.2 var(--ui);color:var(--mute)}
+.rc dd{margin:2px 0 0;font-size:16px;line-height:1.5}
+.dur{font:700 15px/1.3 var(--ui)}
+.warn{display:block;font:600 14px/1.4 var(--ui);color:light-dark(#8a4b00,#ffb766);margin-top:4px}
+.rc .ft{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.qcard{border:1.5px solid var(--ink);border-radius:18px;padding:24px;max-width:800px;background:var(--card)}
+.qcard p{margin:0 0 14px;font-size:20px}
+.qcard .chips{margin:0}
+.skel{height:380px;border-radius:18px;background:linear-gradient(100deg,var(--soft) 30%,color-mix(in srgb,var(--soft) 60%,var(--bg)) 50%,var(--soft) 70%);background-size:300% 100%;animation:shim 1.3s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+.rv{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* catalogue */
+#catalogue{padding:72px 0 40px}
+.chead{text-align:center;margin-bottom:28px}
+.chead p{font-size:clamp(18px,2vw,22px);color:var(--mute);margin:12px auto 0;max-width:52ch;text-wrap:balance}
+.start{border:1.5px solid var(--ink);border-radius:20px;padding:clamp(18px,2.6vw,28px);margin:0 auto 34px;max-width:1040px}
+.start h3{font:400 26px/1.1 var(--disp);margin:0 0 4px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.shead p{margin:0;color:var(--mute);font-size:17px}
+.sctl{display:flex;gap:8px}
+.sbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);display:grid;place-items:center;transition:transform .16s var(--ease),background-color .2s ease}
+.sbtn:hover{background:var(--soft)}.sbtn:active{transform:scale(.94)}
+.sbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.strack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:18px}
+.strack::-webkit-scrollbar{display:none}
+.strack:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,36px);align-items:center;background:color-mix(in srgb,var(--c) 22%,var(--bg));border-radius:18px;padding:clamp(20px,3vw,34px)}
+.slab{font:700 14px/1.2 var(--ui);color:var(--mute);margin:0 0 10px}
+.sdesc{font:400 clamp(24px,2.8vw,36px)/1.22 var(--serif);margin:0;text-wrap:balance}
+.sprog{margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.sarrow{font:700 14px/1 var(--ui);display:inline-flex;gap:8px;align-items:center;background:var(--ink);color:var(--bg);padding:7px 12px;border-radius:999px}
+.sname{font:400 clamp(26px,3vw,38px)/1.05 var(--disp);text-decoration:none;text-wrap:balance}
+.sname:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.sline{margin:2px 0 4px;font:400 clamp(18px,1.7vw,21px)/1.45 var(--serif);max-width:44ch}
+.scard{font:600 15px/1.2 var(--ui);display:inline-flex;gap:8px;align-items:center}
+.scard i{width:11px;height:11px;border-radius:3px;background:var(--c);flex:none}
+.smedia{aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--ink);background:var(--c)}
+.smedia img,.smedia svg{width:100%;height:100%;object-fit:cover;display:block}
+.slide .slab,.slide .sdesc,.slide .sprog,.slide .smedia{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .6s var(--ease)}
+.slide .smedia{transform:scale(.97)}
+.slide.on .slab{opacity:1;transform:none;transition-delay:.05s}
+.slide.on .sdesc{opacity:1;transform:none;transition-delay:.15s}
+.slide.on .smedia{opacity:1;transform:none;transition-delay:.3s}
+.slide.on .sprog{opacity:1;transform:none;transition-delay:1.1s}
+.sdots{display:flex;justify-content:center;gap:2px;margin-top:14px}
+.sdot{border:0;background:none;padding:10px 4px;min-height:32px;display:grid;place-items:center}
+.sdot span{display:block;width:10px;height:10px;border-radius:999px;background:var(--line2);overflow:hidden;position:relative;transition:width .35s var(--ease)}
+.sdot[aria-current=true] span{width:40px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.sdot[aria-current=true] span::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0);animation:fill var(--dur,6s) linear forwards}
+.start.paused .sdot span::after{animation-play-state:paused}
+.start.stopped .sdot[aria-current=true] span::after{animation:none;transform:scaleX(1)}
+@keyframes fill{to{transform:scaleX(1)}}
+.bar{position:sticky;top:72px;z-index:20;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:28px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 32px 2px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:600 15px/1 var(--ui);padding:0 14px;min-height:44px;border-radius:999px;border:1.5px solid var(--line2);background:none;display:inline-flex;align-items:center;gap:8px;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.tab i{width:10px;height:10px;border-radius:3px;background:var(--c,var(--ink))}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.srch{flex:1 1 260px;position:relative}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2}
+.inp,.fsel{font:500 16px var(--ui);min-height:46px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);padding:0 14px;width:100%}
+.inp{padding-left:42px}
+.fsel{width:auto;flex:0 1 220px;appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23777' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:11px}
+.inp:focus,.fsel:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 18%,transparent)}
+.meta{display:flex;gap:12px;align-items:center;font:600 14px var(--ui);color:var(--mute);margin-left:auto}
+.reset{font:700 14px var(--ui);background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}
+.pcard{position:relative;z-index:2;background:var(--c);color:var(--on);border-radius:24px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.7fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(20px,3vw,34px);overflow:hidden}
+.pcard .L{font:400 clamp(80px,10vw,140px)/.8 var(--disp);margin:0}
+.pcard h3{font:400 clamp(30px,3.6vw,46px)/1 var(--disp);margin:0}
+.pcard h3 small{display:block;font:italic 400 clamp(20px,2.2vw,26px)/1.2 var(--serif);margin-top:6px}
+.pcard .tg{font:600 19px/1.35 var(--ui);margin:14px 0 8px}
+.pcard .in{margin:0;font-size:18px;line-height:1.55;max-width:54ch}
+.pcard .mt{font:700 15px var(--ui);margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.pcard .mt span{border:1.5px solid currentColor;border-radius:999px;padding:6px 10px}
+.pcard .ar{align-self:stretch;min-height:150px;border-radius:14px;overflow:hidden}
+.pcard .ar svg{width:100%;height:100%;display:block}
+.pcard:has(.ph){grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}
+.pcard .ar.ph{position:relative;min-height:280px;border-radius:16px;box-shadow:0 0 0 2px var(--on)}
+.pcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+.shelf{background:color-mix(in srgb,var(--c) 16%,var(--bg));border-radius:0 0 24px 24px;margin:0 14px;padding:46px clamp(12px,2vw,22px) clamp(12px,2vw,22px)}
+.shelfwrap{display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows .5s var(--ease),margin-top .5s var(--ease)}
+.shelfwrap>div{overflow:hidden;min-height:0}
+.pillar.open .shelfwrap{grid-template-rows:1fr;margin-top:-28px}
+.pillar{margin-bottom:28px}.pillar.open{margin-bottom:56px}
+.explore{margin-top:18px;display:inline-flex;align-items:center;gap:10px;font:700 16px/1 var(--ui);padding:0 20px;min-height:50px;border-radius:999px;border:2px solid var(--on);background:var(--on);color:var(--c);transition:transform .16s var(--ease),background-color .2s ease,color .2s ease}
+.explore svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.pillar.open .explore{background:transparent;color:var(--on)}
+.pillar.open .explore svg{transform:rotate(180deg)}
+.explore:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.explore:hover{transform:translateY(-1px)}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){.pc:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px rgba(0,0,0,.45)}}
+.pc .ar{aspect-ratio:2/1;border-radius:11px;overflow:hidden;background:var(--c)}
+.pc .ar svg{width:100%;height:100%;display:block}
+.pc .ar.ph{position:relative}.pc .ar.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rc .top.ph{padding:0;min-height:0}.rimg{aspect-ratio:2/1;overflow:hidden;border-bottom:2px solid var(--ink)}.rimg img{width:100%;height:100%;object-fit:cover;display:block}.rc .top.ph .tt{padding:14px 20px 16px}.rc .top.ph h3{max-width:none}
+.dhero.ph{padding:0}.dimg{aspect-ratio:2/1;overflow:hidden}.dimg img{width:100%;height:100%;object-fit:cover;display:block}.dtxt{padding:18px 22px 22px}.dhero.ph h2,.dhero.ph .tl,.dhero.ph .al,.dhero.ph .k{max-width:none}
+.pc .bd{padding:16px 6px 4px;display:flex;flex-direction:column;flex:1}
+.pc .k{font:700 14px/1.3 var(--ui);color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pc .k i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.pc h4{font:400 26px/1.08 var(--disp);margin:8px 0 6px;text-wrap:balance}
+.pc .alias{font:600 15px/1.3 var(--ui);color:var(--mute);margin:0 0 4px}
+.pc .tl{font:italic 400 20px/1.35 var(--serif);margin:2px 0 12px}
+.pc .oc{margin:0 0 12px;font-size:17px;line-height:1.5;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.pc .oc b,.pick b{font:700 14px/1 var(--ui);letter-spacing:.04em;display:block;margin-bottom:6px}
+.tagl{font:600 14px/1.45 var(--ui);color:var(--mute);margin:0 0 12px}
+.durs{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 14px}
+.durs span{font:700 14px/1 var(--ui);padding:8px 12px;border-radius:999px;border:1.5px solid var(--line2);white-space:nowrap}
+.pc .ft{display:flex;gap:8px}
+.pc .ft .btn{flex:1 1 auto;white-space:nowrap;padding:0 14px}.pc .ft .save{flex:0 0 auto}
+.save[aria-pressed=true]{background:var(--c);color:var(--on);border-color:var(--c)}
+.save svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
+.pc.w2{grid-column:span 2}.pc.w3{grid-column:1/-1}
+.pc.w2,.pc.w3{flex-direction:row;gap:20px}
+.pc.w2 .ar,.pc.w3 .ar{aspect-ratio:auto;flex:0 0 40%;min-height:280px;align-self:stretch}
+.pc.w3 .ar{flex-basis:36%}
+.pc.w2 .bd,.pc.w3 .bd{padding:12px 10px 4px 0}
+.pc.w2 h4,.pc.w3 h4{font-size:clamp(30px,3vw,40px)}
+.star{font:700 14px/1 var(--ui);background:var(--ink);color:var(--bg);padding:5px 8px;border-radius:999px}
+.enter{animation:rise .4s var(--ease) both;animation-delay:calc(min(var(--i,0),10)*35ms)}
+.empty{text-align:center;padding:56px 20px;border:1.5px dashed var(--line2);border-radius:20px}
+.empty h3{font:400 28px/1.1 var(--disp);margin:0 0 8px}
+.empty p{color:var(--mute);margin:0 0 18px}
+
+/* drawers */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);background:var(--bg);z-index:70;transform:translateX(102%);transition:transform .22s var(--ease);display:flex;flex-direction:column;box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);visibility:hidden}
+.drawer.on{transform:none;transition:transform .42s var(--drawer);visibility:visible}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 22px;border-bottom:1px solid var(--line)}
+.dtop b{font:700 15px var(--ui)}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:none;display:grid;place-items:center}
+.x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.4}
+.dbody{overflow-y:auto;overscroll-behavior:contain;flex:1}
+.dhero{background:var(--c);color:var(--on);padding:24px 22px 22px;position:relative;overflow:hidden}
+.dhero .ar{position:absolute;right:0;top:0;width:40%;height:100%}
+.dhero .ar svg{width:100%;height:100%;display:block}
+.dhero .k{font:700 14px/1.3 var(--ui);max-width:56%}
+.dhero h2{font-size:clamp(30px,4.6vw,42px);margin:10px 0 6px;max-width:58%}
+.dhero .tl{font:italic 400 19px/1.35 var(--serif);margin:0;max-width:58%}
+.dhero .al{font:600 14px var(--ui);margin:8px 0 0;max-width:58%}
+.dsec{padding:20px 22px;border-bottom:1px solid var(--line)}
+.dsec h3{font:700 15px/1.2 var(--ui);margin:0 0 8px;color:var(--mute)}
+.dsec p{margin:0}
+.syn p+p{margin-top:12px}
+.hmw{font-size:21px;line-height:1.4}
+.pick{margin:14px 0 0!important;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--c) 22%,transparent);font-weight:500}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+.facts dt{font:700 14px/1.5 var(--ui);color:var(--mute)}
+.facts dd{margin:0;font-size:16px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tchips span{font:600 14px/1 var(--ui);padding:7px 10px;border-radius:999px;background:var(--soft)}
+.dsec ul{margin:0;padding-left:20px}
+.dsec li{margin:5px 0}
+.cfgs{display:grid;gap:10px}
+.cfg{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;border:1.5px solid var(--line2);border-radius:14px;padding:14px;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
+.cfg input{grid-row:span 2;width:20px;height:20px;margin:3px 0 0;accent-color:var(--ink)}
+.cfg b{font:700 16px var(--ui)}
+.cfg span{font-size:16px;color:var(--mute);grid-column:2}
+.cfg span:empty{display:none}
+.cfg:has(input:checked){border-color:var(--ink);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.dft{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;background:var(--bg)}
+.dft .btn{flex:1 1 200px}
+.sli{list-style:none;margin:0;padding:0}
+.sli li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);align-items:start}
+.sli .dot{width:12px;height:12px;border-radius:4px;background:var(--c);margin-top:7px}
+.sli b{font:400 19px/1.15 var(--disp);display:block}
+.sli .s2{font-size:16px;color:var(--mute);display:block;margin:2px 0 8px}
+.sli label{font:600 14px var(--ui);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sli select{min-height:40px;border-radius:10px;border:1.5px solid var(--line2);background:var(--card);padding:0 10px;font:500 15px var(--ui);max-width:100%}
+.rm{font:600 14px var(--ui);background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px}
+.bsum{padding:18px 22px;border-bottom:1px solid var(--line);background:var(--soft)}
+.bsum p{margin:0;font-size:16px}
+.bsum a{font:600 14px var(--ui)}
+.sempty{padding:40px 22px;text-align:center;color:var(--mute)}
+.note{font:500 14px/1.45 var(--ui);color:var(--mute);margin:0;flex-basis:100%}
+.note a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.manual{width:100%;min-height:160px;margin-top:8px;border-radius:10px;border:1.5px solid var(--line2);padding:10px;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--card)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:90;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);font:600 15px var(--ui);padding:12px 14px 12px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;transition:transform .25s var(--ease),opacity .2s ease;pointer-events:none;max-width:calc(100vw - 24px)}
+.toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.toast button{background:none;border:1.5px solid currentColor;color:inherit;border-radius:999px;font:700 14px var(--ui);padding:6px 12px;min-height:36px}
+.toast button:empty{display:none}
+
+footer{border-top:1px solid var(--line);margin-top:24px;padding:40px 0 60px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:baseline}
+footer .wrap{align-items:center}
+footer p{margin:0;color:var(--mute);font-size:15px}
+footer small{flex-basis:100%;font:500 13px var(--ui);color:var(--mute)}
+
+@media (max-width:1060px){.fan{width:122px;height:178px;margin:0 -12px}.fan .L{font-size:72px}.fan .nm{font-size:11.5px}}
+@media (max-width:1000px){
+ .grid,.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pcard{grid-template-columns:auto minmax(0,1fr)}
+ .pcard .ar{display:none}
+ .pcard .ar.ph{display:block;grid-column:1/-1;min-height:0;aspect-ratio:16/10}
+ .pcard:has(.ph){grid-template-columns:auto minmax(0,1fr)}
+ .pc.w2,.pc.w3{grid-column:1/-1}.pc.w2 .ar,.pc.w3 .ar{flex-basis:40%;min-height:240px}
+}
+@media (max-width:820px){.deck{display:none}.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:22px 0 16px}
+ .strip button{aspect-ratio:1;border:0;border-radius:10px;background:var(--c);color:var(--on);font:400 clamp(20px,5vw,30px)/1 var(--disp);min-height:44px;padding:0}
+ .slide{grid-template-columns:minmax(0,1fr)}.smedia{order:-1}}
+@media (max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+ .nav .wrap{min-height:60px;gap:8px}.brand img{height:46px}
+ .nl{padding:10px 8px;font-size:14px}.nl .lg{display:none}.nav nav>a[href='#finder']{display:none}.nl.sl{padding:6px 6px 6px 10px}
+ .bar{top:60px}
+ .brief{border-radius:18px}
+ .sent .w{display:none}
+ .f{display:block;margin-bottom:12px}
+ .f .lbl{position:static;width:auto;height:auto;clip:auto;display:block;font:700 14px var(--ui);color:var(--mute);margin-bottom:4px}
+ .sel,.out{display:block;width:100%!important;font-size:17px;padding:12px 34px 12px 12px;border:1.5px solid var(--line2);border-radius:12px;min-height:48px}
+ .out{padding:12px}
+ .sent{line-height:1.4}
+ .acts .btn{flex:1 1 100%}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .pc.w2,.pc.w3{grid-column:auto;flex-direction:column;gap:0}
+ .pc.w2 .ar,.pc.w3 .ar{aspect-ratio:2/1;min-height:0;flex:none}
+ .pc.w2 .bd,.pc.w3 .bd{padding:16px 6px 4px}
+ .pc h4,.pc.w2 h4,.pc.w3 h4{font-size:clamp(21px,6.4vw,26px);hyphens:auto;overflow-wrap:break-word}
+ .pcard{grid-template-columns:minmax(0,1fr);gap:8px}.pcard:has(.ph){grid-template-columns:minmax(0,1fr)}
+ .pcard .L{font-size:84px}
+ .shelf{margin:0 6px}.pillar.open .shelfwrap{margin-top:-24px}
+ .fsel{flex:1 1 140px}
+ .meta{margin-left:0;width:100%;justify-content:space-between}
+ .shead{align-items:flex-start}.sctl{order:2}
+ .drawer{width:100vw}
+ .dhero h2,.dhero .tl,.dhero .al{max-width:100%}.dhero .ar{opacity:.3}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .skel{background:var(--soft)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></symbol>
+ <symbol id="i-check" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></symbol>
+ <symbol id="i-x" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" fill="none"/></symbol>
+</svg>
+
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="#finder" aria-label="Aktivate School Programmes home"><img class="lg-l" src="assets/9b5303696ead.png" alt="Aktivate" width="78" height="56"><img class="lg-d" src="assets/508cfd2dab89.png" alt="Aktivate" width="78" height="56"></a>
+  <nav aria-label="Main">
+   <a class="nl" href="#finder"><span class="lg">Programme&nbsp;</span><span>Finder</span></a>
+   <a class="nl" href="#catalogue">Catalogue</a>
+   <button class="nl sl" id="openList" type="button"><span class="lg">My&nbsp;</span><span>Shortlist</span><span class="count" id="navCount">0</span></button>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+ <section class="hero" id="finder" aria-labelledby="h1">
+  <div class="wrap">
+   <p class="eyebrow">AKTIVATE · SCHOOL PROGRAMME CATALOGUE</p>
+   <h1 id="h1">How might we help students learn skills they’ll use for life?</h1>
+   <p class="lede"><span class="moments">Make a study plan that survives Monday. Find your voice when the room goes quiet. Lead a team when everyone has a different plan.</span>Tell us more so we can help turn those moments into a learning experience that sticks for your students, your staff or your parents.</p>
+   <div class="deck" id="deck"></div>
+   <div class="strip" id="strip" aria-label="Programme cards"></div>
+
+   <form class="brief" id="brief" novalidate>
+    <p class="sent">
+     <span class="w">I’m <span id="art">a</span> </span><label class="f"><span class="lbl">Your role</span><select class="sel" id="role">
+      <option>Level Head</option><option>Year Head</option><option>HOD</option><option>Subject Head</option><option>Form Teacher</option><option>CCA Teacher</option><option>ECG Counsellor</option><option>Staff Developer</option><option>School Leader</option><option value="Other">Other educator</option></select></label>
+     <span class="w"> looking for </span><label class="f"><span class="lbl">Programme format</span><select class="sel" id="format">
+      <option value="Workshop">a workshop</option><option value="Cohort programme">a cohort programme</option><option value="Multi-day or series">a camp or multi-day programme</option><option value="Leadership training">student leadership training</option><option value="Profiling experience">a profiling experience</option><option value="Staff professional learning">staff professional learning</option><option value="Open">anything, I’m open to suggestions</option></select></label>
+     <span class="w"> for </span><label class="f"><span class="lbl">Who is learning</span><select class="sel" id="level">
+      <option value="1">Secondary 1</option><option value="2">Secondary 2</option><option value="3">Secondary 3</option><option value="4">Secondary 4</option><option value="5">Secondary 5</option><option value="0">mixed secondary levels</option><option value="post">post-secondary students</option><option value="staff">teachers and school staff</option></select></label><span class="w">. I want my <span id="who">students</span> to</span>
+     <label class="f"><span class="lbl">Desired outcome, in your own words</span><textarea class="out" id="outcome" rows="1" maxlength="240" placeholder="describe what you want them to be able to do"></textarea></label>
+     <span class="w">We have </span><label class="f"><span class="lbl">Available time</span><select class="sel" id="time">
+      <option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">half a day</option><option value="360">a full day</option><option value="1080">2 to 3 days</option><option value="99999">a series across the year</option><option value="0">flexible time</option></select></label><span class="w">.</span>
+    </p>
+    <p class="err" id="err" role="alert"></p>
+    <div class="chips" id="examples"><span>Try an example:</span></div>
+    <div class="acts">
+     <button class="btn pri" type="submit" id="go">Find my programmes <span aria-hidden="true">→</span></button>
+     <a class="btn sec" href="#catalogue">Browse all programmes <span aria-hidden="true">↓</span></a>
+    </div>
+   </form>
+  </div>
+ </section>
+
+ <section id="results" hidden aria-live="polite" aria-labelledby="rh">
+  <div class="wrap">
+   <div class="rhead">
+    <h2 id="rh" tabindex="-1">Programmes for your brief</h2>
+    <span class="badge" id="rbadge" hidden><i></i><span></span></span>
+    <p class="rsum" id="rsum"></p>
+   </div>
+   <div id="rbody"></div>
+  </div>
+ </section>
+
+ <section id="catalogue" aria-labelledby="ch">
+  <div class="wrap">
+   <div class="chead">
+    <h2 id="ch">Six ways to grow. One playbook for educators.</h2>
+    <p>Reveal your strengths. Discover your self. Perform at your peak. Aspire for your dream. Lead your team. Connect with the community.</p>
+   </div>
+   <section class="start" id="start" aria-roledescription="carousel" aria-labelledby="startH">
+    <div class="shead"><div><h3 id="startH">Not sure where to start?</h3><p>Start with who is learning, then choose what you want them to be able to do.</p></div>
+     <div class="sctl"><button class="sbtn" type="button" id="sPrev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><button class="sbtn" type="button" id="sPlay" aria-label="Pause slides"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="sPlayIco" d="M5 3v10M11 3v10"/></svg></button><button class="sbtn" type="button" id="sNext" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
+    <div class="strack" id="strack" tabindex="0" aria-label="Programme suggestions"></div>
+    <div class="sdots" id="sdots" role="group" aria-label="Choose a slide"></div>
+   </section>
+   <div class="bar">
+    <div class="tabs" id="tabs" role="group" aria-label="Filter by card"></div>
+    <div class="tools">
+     <label class="srch"><span class="sr">Search programmes</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="q" type="search" placeholder="Search by name or topic, e.g. public speaking" autocomplete="off"></label>
+     <label class="sr" for="fdur">Duration</label>
+     <select class="fsel" id="fdur"><option value="any">Any duration</option><option value="s">90 minutes or less</option><option value="m">2 to 3 hours</option><option value="h">Half day (4 hours)</option><option value="d">Full day</option><option value="x">Multi-day or series</option></select>
+     <label class="sr" for="ftype">Programme type</label>
+     <select class="fsel" id="ftype"><option value="any">Any type</option></select>
+     <div class="meta"><span id="cnt" aria-live="polite"></span><button class="reset" id="reset" type="button" hidden>Reset filters</button></div>
+    </div>
+   </div>
+   <div id="shelves"></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="brand foot" href="#finder" aria-label="Back to top"><img class="lg-l" src="assets/25c933184b25.png" alt="Aktivate: Transforming Lives Every Day" width="181" height="150"><img class="lg-d" src="assets/d4f1e575a08d.png" alt="Aktivate: Transforming Lives Every Day" width="181" height="150"></a>
+  <p>Student development and professional learning for educators.</p>
+  <small>Content from the AKTIVATE School Programme Catalogue and the AKTIVATE SPARK Secondary School Programme Catalogue. Suitability for a specific level is confirmed with AKTIVATE during planning.</small>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside>
+<aside class="drawer" id="list" role="dialog" aria-modal="true" aria-labelledby="lTitle"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAct"></button></div>
+
+<script>
+{
+/* ---------- CONFIG (launch dependencies) ---------- */
+const CONFIG={
+ enquiryEmail:'ridhwan@aktivate.sg',   // where "Discuss this brief with AKTIVATE" drafts its email
+ aiEndpoint:''    // optional server-side endpoint when hosted outside claude.ai (POST {brief,catalogue} -> {clarify,options,results})
+};
+
+/* ---------- CATALOGUE (single source for finder, cards and detail) ---------- */
+const DATA={"progs":[{"id":"cliftonstrengths","t":"CliftonStrengths","tag":"Name your talents. Build your strengths. Show what you bring.","hmw":"How might we help students recognise what they naturally do well and use it to learn, lead and make informed choices?","tags":["CliftonStrengths","Talent Development","Self-Awareness","Teamwork","ECG"],"syn":"Students interpret their Top 5 talent themes using examples from lessons, CCAs and projects. They use their talents in a team challenge and leave with a strengths statement backed by evidence and one action to develop a talent further.","feat":["Interpret the Top 5 in your own words.","Interview a peer about a time they did something well.","Choose roles that draw on complementary talents.","Write a strengths statement and a development goal."],"pick":"want students to explain what they do well with examples and use their talents more deliberately.","for":"Secondary and post-secondary students, student leaders and graduating cohorts","format":"Half-day workshop or full-day programme","src":"school","card":"reveal","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["strengths","strength","talent","talents","clifton","top 5","self-awareness","what they do well","confidence","ecg","graduating"],"aud":"students","slug":"cliftonstrengths","fe":1,"sig":0,"kinds":["Profiling experience","Workshop","Cohort programme"],"type":"Profiling experience"},{"id":"via-character-strengths","t":"VIA Character Strengths","tag":"Recognise your character strengths. Put your values into action.","hmw":"How might we help students draw on their character strengths when they face setbacks or difficult choices?","tags":["Character Development","Values in Action","Relationships","Resilience"],"syn":"Students explore the VIA framework of 24 character strengths and identify how qualities such as courage, fairness and kindness show up in everyday choices. They work through school dilemmas, consider how strengths can work together and choose one to practise.","feat":["Identify character strengths in real experiences.","Recognise the impact of a classmate’s actions.","Compare responses to dilemmas involving friendship, fairness and pressure.","Choose a character strength and commit to one observable action."],"pick":"want students to make school values visible in their choices and how they treat others.","for":"Secondary school cohorts, classes and student leaders","format":"Half-day workshop or full-day programme, suggested","src":"school","card":"reveal","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":"Suggested format."},{"m":360,"s":"Full day","l":"Full-day programme","c":"Suggested format."}],"goals":["character","values","school values","kindness","fairness","courage","resilience","setbacks","choices","dilemmas","cce","via"],"aud":"students","slug":"via-character-strengths","fe":0,"sig":0,"kinds":["Profiling experience","Workshop","Cohort programme"],"type":"Profiling experience"},{"id":"high5-strengths","t":"HIGH5 Strengths","tag":"Find what energises you. Bring it to your team.","hmw":"How might we help students discover the tasks that bring out their best and find roles where they can contribute?","tags":["Strengths Discovery","Motivation","Team Roles","Collaboration"],"syn":"Students use HIGH5’s 20-strength framework to explore the activities and contributions that energise them. Through a card-based activity and team challenge, they build a strengths hand, compare profiles and identify a responsibility they’d like to take on.","feat":["Spot patterns in activities you enjoy and roles you gravitate towards.","Shortlist strengths and connect them to examples.","Assign team roles and review the contributions each role brought.","Create a short “Here’s what I bring” statement."],"pick":"want students to find a role they’re excited to take on and see how different contributions make a team better.","for":"Secondary school cohorts, CCAs and student teams","format":"Half-day workshop or full-day programme, suggested","src":"school","card":"reveal","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":"Suggested format."},{"m":360,"s":"Full day","l":"Full-day programme","c":"Suggested format."}],"goals":["strengths","high5","energy","team roles","roles","contribute","motivation","collaboration","cca"],"aud":"students","slug":"high5-strengths","fe":0,"sig":0,"kinds":["Profiling experience","Workshop","Cohort programme"],"type":"Profiling experience"},{"id":"disc-personality-profiling","t":"DISC Personality Profiling","tag":"Know your style. Read the situation. Get your message across.","hmw":"How might we help students recognise how they come across and adapt their communication to what teammates need?","tags":["DISC","Behavioural Styles","Communication","Self-Awareness"],"syn":"Students explore Dominance, Influence, Steadiness and Conscientiousness. They reflect on how they give instructions, make decisions and respond under pressure, then rehearse adapting the same message for different listeners. They leave with a personal communication guide.","feat":["Recognise your communication tendencies.","Listen for whether others need a decision, discussion, reassurance or detail.","Adjust tone, pace and level of detail in a briefing or feedback conversation.","Work through a communication clash and agree how to proceed."],"pick":"want students to communicate clearly with different teammates and resolve small misunderstandings early.","for":"Secondary and post-secondary students, student leaders and CCA committees","format":"Half-day workshop or full-day programme, suggested","src":"school","card":"reveal","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":"Suggested format."},{"m":360,"s":"Full day","l":"Full-day programme","c":"Suggested format."}],"goals":["disc","personality","communication style","communicate","misunderstandings","profiling","cca committee"],"aud":"students","slug":"disc-personality-profiling","fe":0,"sig":0,"kinds":["Profiling experience","Workshop"],"type":"Profiling experience"},{"id":"tetramap","t":"TetraMap","tag":"Understand your nature. Value differences. Build a better team.","hmw":"How might we help students use differences in how they think and work to improve their team?","tags":["TetraMap","Communication Preferences","Team Dynamics","Collaboration"],"syn":"Students use four elements to explore behavioural preferences. Earth is firm, Air is clear, Water is calm and Fire is bright. In a team challenge, they observe when decisive action, clear planning, care for others and fresh ideas are needed, then agree how to make room for each contribution.","feat":["Explore how the four elements can show up in each person.","Notice which contributions the team uses and which it needs to invite.","Try a less familiar role in a group challenge.","Agree how the team will share ideas, decide and follow through."],"pick":"want students to value teammates who work differently and use those differences to make better decisions.","for":"Secondary and post-secondary cohorts, CCA committees and student leadership teams","format":"Half-day workshop or full-day programme, suggested","src":"school","card":"reveal","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":"Suggested format."},{"m":360,"s":"Full day","l":"Full-day programme","c":"Suggested format."}],"goals":["tetramap","personality","working preferences","team dynamics","collaborate","collaboration","differences","decisions","profiling"],"aud":"students","slug":"tetramap","fe":0,"sig":0,"kinds":["Profiling experience","Workshop","Cohort programme"],"type":"Profiling experience"},{"id":"strengths-based-learning-toolkit","t":"Strengths-Based Learning Toolkit","tag":"Know what you bring to learning. Build study routines that use it.","hmw":"How might we help students use what they naturally do well to get started on difficult topics, make sense of new material and check what they’ve learned?","tags":["Strengths-Based Learning","Study Skills","Self-Awareness","Learning Strategies","Self-Management"],"syn":"A student who enjoys explaining ideas to friends might turn a revision topic into a two-minute teach-back. Another who likes spotting patterns might compare worked examples to figure out when to use each method. Strengths-Based Learning Toolkit helps students turn the things they already do well into practical ways to learn.\n\nStudents use a strengths profile or examples from their own schoolwork to identify how they approach learning when they’re at their best. They then bring a topic they find challenging, choose a strengths-based strategy and put it to the test. A short recall or application task helps them see what worked and what they still need to practise. Each student leaves with a personal learning toolkit for starting a task, making sense of it and checking their understanding.","feat":["Spot your strengths as a learner. Look back at a time you made progress on a difficult task and identify what you did that helped.","Translate a strength into a study move. Use curiosity to generate practice questions, organisation to break down an assignment or verbal expression to explain a concept from memory.","Put it to work on real schoolwork. Try a strategy on a current topic and check whether you can recall the idea or apply it to an unfamiliar question.","Build a toolkit you can reuse. Choose strategies for getting started, staying on track and reviewing what you’ve learned across different subjects."],"pick":"want students to turn strengths they can name into study strategies they can use, test and adapt when the work gets harder.","for":"Secondary and post-secondary students, especially cohorts building independent study habits","format":"Half-day workshop or full-day programme, suggested","src":"school","card":"reveal","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":"Suggested format."},{"m":360,"s":"Full day","l":"Full-day programme","c":"Suggested format."}],"goals":["study","studying","study skills","study habits","study strategies","revision","revise","learning strategies","strengths","independent learning","independent study","learn","difficult topics","self-management","recall","motivation","how they learn"],"aud":"students","slug":"strengths-based-learning-toolkit","fe":0,"sig":0,"kinds":["Workshop","Cohort programme"],"type":"Workshop"},{"id":"strengths-based-leadership","t":"Strengths-Based Leadership","tag":"Lead with what you do well. Make room for what others bring.","hmw":"How might we help student leaders use their strengths to lead with confidence and recognise what their teammates need to contribute at their best?","tags":["Student Leadership","Strengths Development","Delegation","Team Roles","Peer Coaching"],"syn":"When a school event hits a snag, one leader might see an alternative immediately. Another might slow the team down long enough to hear a concern that changes the plan. Strengths-Based Leadership helps students recognise the value of both approaches and decide what their team needs in the moment.\n\nStudents explore how their strengths shape the way they lead, especially under pressure. In a team challenge, they use a team strengths map alongside teammates’ interests and development goals to decide who takes ownership of each task. They practise delegating with clear expectations and supporting a teammate without taking over. After the challenge, they examine which contributions moved the team forward, whose strengths went untapped and what they’ll change for their next school initiative.","feat":["Understand your leadership contribution. Use real examples to explain how your strengths help a team plan, decide, connect or follow through.","Notice when to adjust your approach. Recognise when a strength is being overused, such as decisiveness cutting short a discussion the team needs to have.","Map the strengths in your team. Identify complementary contributions and invite teammates to take on roles they’re ready for or want to grow into.","Delegate with support. Agree on what success looks like, what decisions the teammate owns and when to check in.","Apply it to an upcoming initiative. Create a strengths-based action plan for a council project, CCA event or class responsibility."],"pick":"want student leaders who know what they bring, spot potential in their peers and share responsibility in ways that help more people step up.","for":"Student councillors, prefects, CCA leaders, class leaders and emerging student leaders","format":"Half-day workshop or full-day programme, suggested","src":"school","card":"reveal","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":"Suggested format."},{"m":360,"s":"Full day","l":"Full-day programme","c":"Suggested format."}],"goals":["leadership","lead","leaders","student leaders","strengths","delegate","delegation","team roles","student council","prefects","cca leaders","lead a team","peer coaching","share responsibility","confidence"],"aud":"students","slug":"strengths-based-leadership","fe":0,"sig":0,"kinds":["Workshop","Leadership training"],"type":"Workshop"},{"id":"unlock-your-emotional-intelligence","t":"Unlock Your Emotional Intelligence","tag":"Read what you’re feeling. Notice what others need. Choose how you respond.","hmw":"How might we help students make sense of their feelings and choose how to respond in sensitive situations?","tags":["Emotional Intelligence","Emotional Regulation","Empathy","Social Cues"],"syn":"Through Emotion Charades, Monsters & Heroes and Social Cues Improv, students practise naming emotions, recognising triggers and checking what social cues might mean. They rehearse a response to a sensitive situation such as being left out of a decision or seeing a friend withdraw after a joke.","feat":["Distinguish feelings such as frustration, disappointment and embarrassment.","Recognise a trigger and practise pausing before responding.","Treat tone and body language as clues and ask a question to check.","Practise acknowledging feelings and clarifying intent."],"pick":"want students to put words to what they feel, check assumptions and respond thoughtfully when emotions run high.","for":"Secondary school students and year-level cohorts","format":"4-hour workshop","src":"school","card":"discover","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""}],"goals":["emotion","emotions","feelings","emotional intelligence","emotional regulation","self-regulation","empathy","social cues","triggers","react","sel","left out","sensitive"],"aud":"students","slug":"unlock-your-emotional-intelligence","fe":1,"sig":0,"kinds":["Workshop","Cohort programme"],"type":"Workshop"},{"id":"sec-one-unlocked","t":"Sec One Unlocked","tag":"Find your people. Get your bearings. Make Sec One your own.","hmw":"How might we help incoming Secondary 1 students feel they belong and give them practical ways to navigate the first weeks of secondary school?","tags":["Secondary 1 Transition","Orientation","School Belonging","Self-Management","Help-Seeking"],"syn":"Who do I sit with at recess? How do I keep track of homework from different teachers? What do I say when I need help and everyone else seems to have figured it out?\n\nSec One Unlocked turns first-week worries into three hands-on missions. Students team up with new classmates, work through situations they’re likely to face and practise what to say when they want to join a group, clarify an instruction or ask for support. They also build a realistic weekly routine around lessons, assignments, CCAs and rest.\n\nStudents leave with a First Weeks Game Plan that names one connection they’ll make, one routine they’ll try and one person they can turn to if they get stuck.","feat":["Mission 1 · Find Your People. Get to know classmates through team challenges and practise starting a conversation, joining a group and inviting someone else in.","Mission 2 · Get Your Bearings. Decode a sample timetable, work out what to bring and where to be, and rehearse what to say if you miss an instruction or need help.","Mission 3 · Build Your Routine. Plan a week around schoolwork, CCA commitments and downtime. Work out what to adjust when deadlines overlap or plans change.","First Weeks Game Plan. Turn the three missions into small actions students can try during their first weeks of school."],"pick":"want your Sec One students to start the year knowing how to make the first move with a classmate, stay on top of new routines and ask for help before a small problem becomes a big one.","for":"Incoming Secondary 1 students and cohorts in their first term","format":"Half-day workshop or full-day orientation programme, suggested","src":"school","card":"discover","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":"Suggested format."},{"m":360,"s":"Full day","l":"Full-day orientation programme","c":"Suggested format."}],"goals":["settle in","settle","transition","secondary 1","sec 1","sec one","first weeks","new school","orientation","belong","belonging","fit in","make friends","new classmates","primary school friends","new class","routine","routines","homework","help-seeking","ask for help","self-management","adjust"],"aud":"students","slug":"sec-one-unlocked","fe":0,"sig":0,"kinds":["Workshop","Cohort programme"],"type":"Workshop"},{"id":"coping-strategies","t":"Coping Strategies","tag":"Find what helps you reset, refocus and take the next step.","hmw":"How might we help students recognise when pressure is building and choose a coping strategy that fits?","tags":["Coping Skills","Stress Management","Self-Awareness","Help-Seeking"],"syn":"Students start with different cards and trade cards of equivalent value to build a personal seven-card coping deck. When a scenario is revealed, each student plays the card they’d use and the group votes for the best fit. The discussion explores why different strategies can work for different people.","feat":["Recognise early signs of stress.","Build a deck using tools such as a movement break, brain dump or two-minute start.","Match a strategy to a schoolwork, friendship or performance scenario.","Choose when to use a strategy and who to ask for support."],"pick":"want students to know what they can do when they feel overwhelmed, stuck or under pressure.","for":"Secondary school students and year-level cohorts","format":"4-hour workshop","src":"school","card":"discover","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""}],"goals":["coping","cope","stress","pressure","overwhelmed","anxiety","well-being","wellbeing","mental health","help-seeking","calm"],"aud":"students","slug":"coping-strategies","fe":0,"sig":0,"kinds":["Workshop","Cohort programme"],"type":"Workshop"},{"id":"walk-in-their-shoes","t":"Walk in Their Shoes","tag":"Separate what happened from the story. Ask before you assume.","hmw":"How might we help students check their first interpretation before reacting to a peer?","tags":["Empathy","Perspective-Taking","Social Awareness"],"syn":"Groups receive different accounts of the same school incident. Students distinguish facts from interpretations, ask respectful questions and rewrite a response with more context.","feat":["Separate what happened from what they inferred.","Generate another plausible perspective.","Ask a respectful clarifying question.","Reflect back someone’s concern.","Rewrite a response with care."],"pick":"want students to check their first interpretation before reacting to a peer.","for":"Secondary school students","format":"60-minute or 90-minute workshop","src":"spark","card":"discover","alias":"Empathy and Perspective-Taking","sparkTitle":"Walk in Their Shoes","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Perspective challenge"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add role-play and feedback"}],"goals":["empathy","perspective","perspective-taking","understand others","assumptions","misunderstanding","kindness","social awareness"],"aud":"students","slug":"walk-in-their-shoes","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"say-it-with-respect","t":"Say It With Respect","tag":"Know your limit. Say it clearly. Keep it respectful.","hmw":"How might we help students set boundaries and ask for what they need without damaging friendships?","tags":["Assertiveness","Boundaries","Peer Pressure"],"syn":"Through low-stakes paired rehearsal, students practise making a request, declining pressure and responding when a boundary is challenged. Scenarios cover friendships, group work and digital messages.","feat":["Identify a personal boundary.","Use clear and respectful language.","Decline a request without escalating.","Respond when a peer sets a limit.","Identify when an adult could help."],"pick":"want students to speak up for themselves while treating others with respect.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"discover","alias":"Assertiveness and Boundaries","sparkTitle":"Say It With Respect","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Core scenarios and rehearsal"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add feedback and a second practice round"}],"goals":["assertiveness","assertive","boundaries","speak up for themselves","peer pressure","say no","respect","friendships"],"aud":"students","slug":"say-it-with-respect","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"bounce-forward","t":"Bounce Forward","tag":"Pause. Find what you control. Take the next step.","hmw":"How might we help students take a constructive next step after something goes wrong?","tags":["Resilience","Recovery","Growth Mindset"],"syn":"A team challenge introduces setbacks that force students to pause and revise. The group debrief then moves from what went wrong to what was controllable, followed by an individual recovery plan.","feat":["Name an immediate reaction to a setback.","Identify what remains within their control.","Choose a practical recovery action.","Use feedback to revise an approach.","Plan when to ask for support."],"pick":"want students to take a constructive next step after something goes wrong.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"discover","alias":"Resilience and Recovery","sparkTitle":"Bounce Forward","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Experiential challenge and debrief"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add personal recovery planning"}],"goals":["resilience","resilient","setback","setbacks","failure","bounce back","recover","growth mindset","persevere","give up"],"aud":"students","slug":"bounce-forward","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"think-before-you-choose","t":"Think Before You Choose","tag":"Pause the pressure. Weigh who is affected. Choose with your values.","hmw":"How might we help students weigh consequences before acting under peer or time pressure?","tags":["Responsible Decision-Making","Values","Peer Pressure"],"syn":"Teams compare choices in school and online dilemmas, consider who could be affected and revisit their decision when new information arrives. Students articulate the values behind their choice.","feat":["Generate more than one response.","Identify who may be affected.","Compare short- and longer-term consequences.","Explain a choice using a personal value.","Reconsider when new facts emerge."],"pick":"want students to weigh consequences before acting under pressure.","for":"Secondary school students","format":"60-minute or 90-minute workshop","src":"spark","card":"discover","alias":"Responsible Decision-Making","sparkTitle":"Think Before You Choose","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Guided dilemma rounds"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add decision rehearsal and reflection"}],"goals":["decision","decisions","decision-making","peer pressure","consequences","values","choices","responsible"],"aud":"students","slug":"think-before-you-choose","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"adulting-101","t":"Adulting 101","tag":"Stretch the budget. Handle the change of plan. Own a responsibility.","hmw":"How might we help students rehearse the social, practical and money trade-offs that come with more independence?","tags":["Life Skills","Financial Decisions","Independence"],"syn":"Teams rotate through linked scenarios involving a shared budget, a social commitment and a change of plan. Each decision has consequences for the next round. Students debrief their choices and make an individual plan for a responsibility they are ready to take on.","feat":["Prioritise limited money and time.","Communicate a change of plan respectfully.","Spot information missing from an everyday decision.","Adapt when a new expense or commitment appears.","Choose one practical responsibility to take on."],"pick":"want students to rehearse real-life trade-offs before they have to handle them on their own.","for":"Secondary school students","format":"2-hour, 3-hour or 6-hour programme","src":"spark","card":"discover","alias":"Integrated Life Skills","sparkTitle":"Adulting 101 · The Life Ready Challenge","dur":[{"m":120,"s":"2 h","l":"2-hour workshop","c":"Compact simulation and reflection"},{"m":180,"s":"3 h","l":"3-hour workshop","c":"Multiple rounds and individual planning"},{"m":360,"s":"6 h","l":"6-hour programme","c":"Full experience with social, digital and money decisions"}],"goals":["life skills","adulting","independence","responsibility","real life","budget","money","decisions","trade-offs"],"aud":"students","slug":"adulting-101","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"money-moves","t":"Money Moves","tag":"Every money choice has a trade-off. Which one would you make?","hmw":"How might we help students practise budgeting, saving and assessing offers before they face those choices alone?","tags":["Financial Literacy","Budgeting","Saving","Scam Awareness"],"syn":"Students work through a money simulation with competing goals and surprise expenses. They explain their choices, revise their budget as new information arrives and, in longer formats, compare fictional offers with different risks.","feat":["Separate needs from wants in a budget.","Explain the trade-off behind a spending choice.","Set a realistic savings goal.","Adapt a budget when an unexpected cost appears.","Identify a question to ask before accepting a financial offer."],"pick":"want students to practise money choices before they face those trade-offs on their own.","for":"Secondary school students","format":"90-minute, 2-hour, 3-hour or 6-hour programme","src":"spark","card":"discover","alias":"Financial Literacy","sparkTitle":"Money Moves","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Budgeting and saving"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add decision scenarios and scam awareness"},{"m":180,"s":"3 h","l":"3-hour workshop","c":"Add introductory investing concepts"},{"m":360,"s":"6 h","l":"6-hour programme","c":"Foundations and multi-round simulation"}],"goals":["money","financial literacy","finance","budget","budgeting","saving","spending","scam","investing"],"aud":"students","slug":"money-moves","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"spot-the-catch","t":"Spot the Catch","tag":"Spot the pressure. Check the claim. Pause before you act.","hmw":"How might we help students pause and verify before acting on a convincing offer or message?","tags":["Scam Awareness","Consumer Decisions","Verification"],"syn":"Students examine fictional offers and messages, circle the pressure tactics and rehearse how they would verify a claim through a trusted channel. They practise what to say to a friend who is about to respond.","feat":["Recognise common pressure tactics.","Identify claims that need verification.","Choose a trusted channel for checking.","Practise a clear pause-and-check response.","Explain when to ask a trusted adult for help."],"pick":"want students to pause and check before acting on a convincing offer.","for":"Secondary school students","format":"60-minute or 90-minute workshop","src":"spark","card":"discover","alias":"Scam Awareness and Consumer Decisions","sparkTitle":"Spot the Catch","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Mock-offer rounds"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add verification rehearsal and peer scenarios"}],"goals":["scam","scams","fraud","online offers","consumer","phishing","cyber wellness"],"aud":"students","slug":"spot-the-catch","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"accelerated-peak-performance","t":"Accelerated Peak Performance","tag":"Study smarter. Manage your time. Perform under pressure.","hmw":"How might we help students build a study routine that makes learning stick and holds up when deadlines and exams pile up?","tags":["Study Skills","SPACE","Mindset","AI for Learning","Stress Management"],"syn":"Students apply the SPACE Study Method to a subject they are currently studying. They use what they discover to decide what to practise next, turn a grade target into weekly actions and build a realistic revision plan. They also examine beliefs that shape their response to setbacks, use AI for practice and feedback, and rehearse what to do when pressure builds.","feat":["Space it out. Revisit a topic across short sessions and begin with a recall check.","Pull it from memory. Explain, sketch or solve before checking the notes.","Associate ideas. Connect a new idea to a familiar example or prior learning.","Challenge yourself. Reduce hints, mix question types or try an unfamiliar application.","Examine your errors. Diagnose the mistake, target the gap and try a fresh question.","Plan for the week. Set priorities, schedule study blocks and use an independent question to verify what AI-supported practice helped you learn."],"pick":"want students to remember more of what they study, catch gaps before exam day and know what to do when they fall behind.","for":"Secondary students preparing for assessments and examinations","format":"Full 2- or 3-day programme or 3-hour modular session","src":"school","card":"perform","alias":"","dur":[{"m":180,"s":"3 h","l":"3-hour modular session","c":""},{"m":720,"s":"2 days","l":"Full 2-day programme","c":""},{"m":1080,"s":"3 days","l":"Full 3-day programme","c":""}],"goals":["study","studying","revision","revise","exam","exams","examinations","grades","results","study skills","study habits","memory","stress","time management","mindset","ai","deadlines","peak performance"],"aud":"students","slug":"accelerated-peak-performance","fe":1,"sig":0,"kinds":["Workshop","Multi-day or series","Cohort programme"],"type":"Workshop"},{"id":"critical-thinking","t":"Critical Thinking","tag":"Question the claim. Weigh the evidence. Make a decision you can explain.","hmw":"How might we help students decide what to believe when information conflicts and time is limited?","tags":["Evidence Evaluation","Reasoning","Assumptions","Decision-Making"],"syn":"In the Decision Room Challenge, teams examine source excerpts, statistics and stakeholder viewpoints. They make a provisional decision, then decide whether new evidence should change it. They explain what they know, what they’re assuming and what would change their minds.","feat":["Separate claims, evidence and assumptions.","Ask who produced a source and whether it supports the conclusion.","Consider competing explanations.","Make and revise a recommendation while acknowledging uncertainty."],"pick":"want students to question claims, spot weak evidence and explain how they reached a decision.","for":"Secondary students, cohorts and student leaders","format":"4-hour workshop","src":"school","card":"perform","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""}],"goals":["critical thinking","think critically","evidence","claims","misinformation","reasoning","decision-making","assumptions","evaluate"],"aud":"students","slug":"critical-thinking","fe":0,"sig":0,"kinds":["Workshop","Cohort programme"],"type":"Workshop"},{"id":"make-it-stick","t":"Make It Stick","tag":"What will you do on the day you don’t feel like it?","hmw":"How might we help students keep going on a goal when school gets busy or a first attempt falls short?","tags":["Motivation","Goal Setting","Habits"],"syn":"Motivator cards help students explore why a goal matters to them. They shrink the first step, decide when to take it and rehearse what to do when a predictable obstacle appears.","feat":["Identify why a goal matters personally.","Shrink a goal to a manageable first action.","Tie the action to an existing routine.","Plan a response to a predictable obstacle.","Choose a simple way to monitor progress."],"pick":"want students to turn a good intention into something they can do this week.","for":"Secondary school students","format":"60-minute, 90-minute or 2-hour workshop","src":"spark","card":"perform","alias":"Motivation and Goal Setting","sparkTitle":"Make It Stick","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Goal and first step"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add motivator cards and obstacle planning"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add a tracker and peer check-in"}],"goals":["motivation","motivated","goal","goals","goal setting","habits","momentum","follow through","procrastination","discipline"],"aud":"students","slug":"make-it-stick","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"recall-lab","t":"Recall Lab","tag":"Close the notes. Check what you know. Fix the gaps.","hmw":"How might we help students find out what they can recall before a test tells them?","tags":["Active Recall","Study Skills","Revision"],"syn":"Students turn a short subject extract into retrieval prompts, test themselves with notes closed and classify their errors. They revise their questions and run a second check to see which gaps remain.","feat":["Write usable retrieval questions.","Recall ideas without looking at notes.","Distinguish a missing fact from a misconception.","Use feedback to correct an answer.","Select a topic for the next recall check."],"pick":"want students to know what they can recall before the test tells them.","for":"Secondary school students","format":"60-minute or 90-minute workshop","src":"spark","card":"perform","alias":"Active Recall","sparkTitle":"Recall Lab","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Prompt design and recall"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add error analysis and a second round"}],"goals":["active recall","recall","retrieval","test","tests","revision","study","remember"],"aud":"students","slug":"recall-lab","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"beat-the-forgetting-curve","t":"Beat the Forgetting Curve","tag":"Space it out. Check it again. Keep it.","hmw":"How might we help students spread revision across the week instead of cramming before an assessment?","tags":["Spaced Repetition","Revision Planning","Study Skills"],"syn":"Students distribute one topic across short sessions, choose what to retrieve each time and adjust the gaps between sessions based on what they remember. They leave with a schedule that accounts for their actual school week.","feat":["Break revision into short sessions.","Schedule follow-up checks.","Prioritise harder material.","Adjust the schedule from recall results.","Build a realistic review calendar."],"pick":"want students to spread revision across the week and revisit what keeps slipping.","for":"Secondary school students","format":"60-minute or 90-minute workshop","src":"spark","card":"perform","alias":"Spaced Repetition","sparkTitle":"Beat the Forgetting Curve","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"One-topic schedule"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add planning for multiple subjects"}],"goals":["spaced repetition","spacing","revision","cramming","remember","forget","study schedule","exam"],"aud":"students","slug":"beat-the-forgetting-curve","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"notes-that-work","t":"Notes That Work","tag":"Pick the right format. Capture what matters. Test your notes.","hmw":"How might we help students make notes that support recall and understanding rather than copying?","tags":["Note-Making","Study Skills","Understanding"],"syn":"Students compare sample note formats, match a format to a topic and create their own version. A short quiz helps them assess whether their notes supported recall or understanding.","feat":["Match a format to a learning purpose.","Identify the essentials in an extract.","Organise relationships visually or in writing.","Test the usefulness of their notes.","Revise the notes based on a quiz."],"pick":"want students to spend note-making time on what helps them learn.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"perform","alias":"Note-Making Strategies","sparkTitle":"Notes That Work","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Format selection and one note"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add quiz, review and revision"}],"goals":["notes","note-making","note taking","study","understanding","mind map"],"aud":"students","slug":"notes-that-work","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"break-it-down","t":"Break It Down","tag":"Chunk it. Mix it. Choose the right approach.","hmw":"How might we help students make large topics manageable and recognise which method a question calls for?","tags":["Chunking","Interleaving","Problem Solving"],"syn":"Students sort mixed examples into meaningful chunks, identify what links each set and then practise with the examples shuffled. They explain the clues that helped them choose the right approach.","feat":["Group related ideas into chunks.","Label the pattern in each group.","Distinguish similar question types.","Choose a method from mixed practice.","Explain which cue guided the choice."],"pick":"want students to make large topics manageable and recognise which method a question calls for.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"perform","alias":"Chunking and Interleaving","sparkTitle":"Break It Down","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Sorting and mixed practice"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add a subject-specific practice plan"}],"goals":["chunking","interleaving","overwhelmed","big topics","problem solving","maths","question types","study"],"aud":"students","slug":"break-it-down","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"take-back-your-time","t":"Take Back Your Time","tag":"Sort what matters. Box the time. Adjust when plans change.","hmw":"How might we help students protect time for important work before the week fills up?","tags":["Time Management","Prioritisation","Planning"],"syn":"In a planning simulation, students allocate limited time across homework, revision and commitments. They respond to a change in the schedule and build a time-boxed plan for their own week.","feat":["Sort tasks by urgency and importance.","Estimate time for a defined task.","Reserve time for a high-priority activity.","Adjust when the schedule changes.","Build a workable weekly plan."],"pick":"want students to protect time for work that matters before the week fills up.","for":"Secondary school students","format":"60-minute or 90-minute workshop","src":"spark","card":"perform","alias":"Prioritisation and Time-Boxing","sparkTitle":"Take Back Your Time","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Prioritisation simulation"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add personal time-boxing"}],"goals":["time management","manage their time","prioritise","prioritisation","priorities","planning","deadlines","busy","schedule","procrastination","organised"],"aud":"students","slug":"take-back-your-time","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"focus-reset","t":"Focus Reset","tag":"Spot the distraction. Set up your focus. Restart quickly.","hmw":"How might we help students start, stay focused and get back on task after an interruption?","tags":["Focus","Attention","Distraction Management"],"syn":"Students observe what pulls their attention during a short task, redesign the conditions for a second attempt and compare the two. They leave with a study setup and a way to restart after an interruption.","feat":["Identify a common distraction trigger.","Set up a defined focus block.","Reduce one avoidable interruption.","Rehearse a restart cue.","Choose a focus setup to test independently."],"pick":"want students to make it easier to start, focus and get back on task.","for":"Secondary school students","format":"60-minute or 90-minute workshop","src":"spark","card":"perform","alias":"Attention and Distraction Management","sparkTitle":"Focus Reset","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Focus experiment"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add a personalised restart plan"}],"goals":["focus","attention","distraction","distractions","phone","concentrate","concentration","procrastination","on task"],"aud":"students","slug":"focus-reset","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"ai-sidekick","t":"AI Sidekick","tag":"Decide what AI should do. Prompt with purpose. Check the output.","hmw":"How might we help students use AI to improve their work while keeping their own judgement and voice?","tags":["AI Literacy","Productivity","Judgement"],"syn":"In a Human vs AI showdown, students decide which parts of everyday school tasks call for human work, AI support or both. They try and refine a prompt, inspect the output and show what they changed before using it.","feat":["Choose when AI support fits a task.","Write a prompt with goal and context.","Identify a gap or error in an output.","Revise a result using their own judgement.","Explain which part of the final work they contributed."],"pick":"want students to use AI to improve their work while exercising judgement.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"perform","alias":"AI Literacy for Student Productivity","sparkTitle":"AI Sidekick","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Showdown and output review"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add prompting, iteration and reflection"}],"goals":["ai","artificial intelligence","chatgpt","genai","prompting","ai literacy","productivity","technology"],"aud":"students","slug":"ai-sidekick","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"ecg-launchpad","t":"ECG Launchpad","tag":"Find your direction. Own your story. Make your next move.","hmw":"How might we help students turn what they know about themselves into a next step they can choose with confidence and explain with conviction?","tags":["Career Guidance","ECG","EAE","DSA","Interview Skills","Personal Statement"],"syn":"Aktivate’s signature Education and Career Guidance programme takes students through Find, Define, Refine and Shine. They explore pathways, connect their strengths to stories from school and beyond, and turn those experiences into a portfolio, résumé and personal statement. They practise an elevator pitch and mock interviews for the Early Admissions Exercise (EAE), Direct School Admission (DSA) and future opportunities.","feat":["Find — connect interests, strengths and aspirations to possible courses and careers.","Define — articulate a personal brand and choose evidence of your contribution.","Refine — curate a portfolio and résumé and tailor a personal statement.","Shine — deliver an elevator pitch and use mock interview feedback to sharpen your answers."],"pick":"want students to speak confidently about what they do well and make a clear case for why they’re a good fit.","for":"Graduating Secondary 4 students","format":"Full 2- or 3-day programme or 3-hour modular session","src":"school","card":"aspire","alias":"","dur":[{"m":180,"s":"3 h","l":"3-hour modular session","c":""},{"m":720,"s":"2 days","l":"Full 2-day programme","c":""},{"m":1080,"s":"3 days","l":"Full 3-day programme","c":""}],"goals":["ecg","career","careers","pathway","pathways","next step","eae","dsa","interview","interviews","personal statement","portfolio","resume","elevator pitch","graduating","post-secondary","admissions","future"],"aud":"students","slug":"ecg-launchpad","fe":1,"sig":1,"kinds":["Workshop","Multi-day or series","Cohort programme"],"type":"Signature programme"},{"id":"the-intern","t":"The Intern","tag":"Step into a workplace. Take on a real brief. See what you bring.","hmw":"How might we give students a first taste of working life so they can understand what employers expect and discover how they contribute?","tags":["Workplace Immersion","ECG","Professional Etiquette","Personal Branding"],"syn":"Students enter a host organisation for a guided internship experience. They meet professionals, complete a task linked to the host’s work and present their output for feedback. A professional portrait shoot gives them a headshot for a portfolio or future professional profile.","feat":["Meet professionals and discover how different roles support the organisation.","Clarify and deliver a workplace brief within a deadline.","Practise progress updates, questions and responding to feedback.","Reflect on the experience and take a professional portrait."],"pick":"want students to experience contributing in a real workplace and leave with a professional headshot and a first-hand story for future applications.","for":"Upper secondary and post-secondary students","format":"Full-day workplace immersion and professional portrait shoot, suggested. Host organisation shapes the brief and schedule.","src":"school","card":"aspire","alias":"","dur":[{"m":360,"s":"Full day","l":"Full-day workplace immersion and professional portrait shoot","c":"Suggested format. Host organisation shapes the brief and schedule."}],"goals":["internship","intern","workplace","work experience","job shadowing","world of work","employers","professional","headshot"],"aud":"students","slug":"the-intern","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"entrepreneurship-kickstarter","t":"Entrepreneurship Kickstarter","tag":"Spot an opportunity. Test what people value. Pitch a viable idea.","hmw":"How might we help students turn an everyday problem into a venture idea and test whether people would use, pay for or support it?","tags":["Entrepreneurship","Customer Discovery","Value Proposition","Business Basics","Pitching"],"syn":"In a Mini Venture Sprint, teams choose a customer group, develop an offer, compare it with alternatives and gather feedback. They estimate basic costs and pitch what they know so far and which assumption they need to test next.","feat":["Identify a customer and how they currently solve the problem.","Explain the value of the offer and why someone might choose it.","Gather demand signals and estimate basic costs.","Pitch the idea and propose one small test."],"pick":"want students to find out whether an idea solves a real problem, attracts customers and could work with the resources they have.","for":"Secondary students, entrepreneurship and innovation CCAs, and project teams","format":"4-hour workshop or half-day programme","src":"school","card":"aspire","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop or half-day programme","c":""}],"goals":["entrepreneurship","entrepreneur","business","venture","startup","pitch","customers","innovation"],"aud":"students","slug":"entrepreneurship-kickstarter","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"reels-kickstarter","t":"Reels Kickstarter","tag":"Hook your audience. Tell a story. Create your first reel.","hmw":"How might we help students turn an idea they care about into a short video viewers will want to finish?","tags":["Content Creation","Short-Form Video","Storytelling","Digital Citizenship"],"syn":"Students break down what makes people stop scrolling, choose an audience and turn a school story, cause or tip into a 30- to 60-second vertical video. They test hooks, screen a rough cut and use feedback to tighten their message.","feat":["Compare short-video openings in Swipe or Watch?","Test different lines or shots in the Hook Challenge.","Script and shoot with simple framing, lighting and audio.","Edit and refine while making responsible choices about consent, privacy and media use."],"pick":"want students to produce a short video with a deliberate hook, clear message and a reason to keep watching.","for":"Secondary students, media CCAs and student leaders","format":"4-hour workshop","src":"school","card":"aspire","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""}],"goals":["video","reels","content creation","social media","storytelling","media","tiktok","digital"],"aud":"students","slug":"reels-kickstarter","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"ai-vibe-launchpad","t":"AI Vibe Launchpad","tag":"Prompt with purpose. Build a prototype. Make it work for someone.","hmw":"How might we help students use AI to turn a school-life problem into a prototype someone can try?","tags":["Generative AI","AI Literacy","Loop Engineering","Vibe Coding"],"syn":"Students begin with Human vs AI: The Showdown, deciding which tasks call for people, AI or both. Through Loop Engineering, they brief AI, review what it produces and refine their instructions. In the Vibe Code Build Challenge, they build a small digital tool and improve one feature after watching a peer try it.","feat":["Decide where AI helps and where human judgment or verification matters.","Write a brief identifying the user, task and success criteria.","Build one useful feature with plain-language prompts.","Test the prototype with a peer, verify how it works and demo the improvement."],"pick":"want students to use AI to build something useful, test it and improve it based on what someone actually needs.","for":"Secondary students, student leaders and innovation or ICT CCAs","format":"4-hour workshop","src":"school","card":"aspire","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""}],"goals":["ai","artificial intelligence","vibe coding","coding","prototype","build","app","technology","ict","genai"],"aud":"students","slug":"ai-vibe-launchpad","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"future-routes","t":"Future Routes","tag":"Pick a role you’re curious about. Work backwards to a choice you can make today.","hmw":"How might we help students connect a career they are curious about to choices they can make in school today?","tags":["Career Guidance","ECG","Pathways"],"syn":"Students explore roles across industries, shortlist one and work backwards from its likely qualifications or preparation. They compare a preferred route with an alternative, then storyboard both pathways starting from where they are now.","feat":["Explain why a role is worth exploring.","Trace likely study steps backwards from the role.","Compare a preferred route and an alternative.","Check key entry information against official sources.","Create a storyboard with a practical next step."],"pick":"want students to connect a career they’re curious about to choices they can make in school.","for":"Secondary school students","format":"2-hour, 3-hour or 6-hour programme","src":"spark","card":"aspire","alias":"Career Guidance Launchpad","sparkTitle":"Future Routes · Career Guidance Launchpad","dur":[{"m":120,"s":"2 h","l":"2-hour workshop","c":"Role exploration and first pathway sketch"},{"m":180,"s":"3 h","l":"3-hour workshop","c":"Guided two-route research and initial storyboard"},{"m":360,"s":"6 h","l":"6-hour programme","c":"Deeper research, completed storyboard and peer feedback"}],"goals":["career","careers","pathway","pathways","next step","future","ecg","post-secondary","jc","polytechnic","ite","course","courses","plan their future","choices"],"aud":"students","slug":"future-routes","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"career-swipe","t":"Career Swipe","tag":"Would you still shortlist the job after seeing what the work involves?","hmw":"How might we help students look past familiar job titles and investigate what the work involves?","tags":["Career Exploration","ECG","World of Work"],"syn":"Students review career cards or digital profiles and build a shortlist based on the work. They investigate the tasks, skills and challenges of their top choices, then explain which role they would explore further.","feat":["Discover roles across different industries.","Describe a shortlisted role’s main tasks.","Identify a skill and challenge in the role.","Compare roles against their own interests.","Write a question to guide further research."],"pick":"want students to look past familiar job titles and investigate the work itself.","for":"Secondary school students","format":"90-minute, 2-hour or 3-hour workshop","src":"spark","card":"aspire","alias":"Career Exploration","sparkTitle":"Career Swipe","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Role discovery and shortlist"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Detailed comparison and reflection"},{"m":180,"s":"3 h","l":"3-hour workshop","c":"Add introductory education pathway research"}],"goals":["career","careers","jobs","career exploration","explore careers","interests","industries","world of work"],"aud":"students","slug":"career-swipe","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"follow-your-interests","t":"Follow Your Interests","tag":"Which kinds of work would you want to spend more time doing?","hmw":"How might we help students describe the kinds of work and activities that appeal to them?","tags":["RIASEC","Career Interests","ECG"],"syn":"Students explore the six RIASEC interest areas and compare their profile with activities they have enjoyed in lessons, projects and CCAs. They use those observations to identify roles and courses worth a closer look.","feat":["Recognise the six RIASEC interest areas.","Connect a profile insight to a real experience.","Describe preferred activities or environments.","Generate several roles or courses to investigate.","Ask a more specific career exploration question."],"pick":"want students to describe the kinds of work and activities that appeal to them.","for":"Secondary school students","format":"60-minute, 90-minute or 2-hour workshop","src":"spark","card":"aspire","alias":"RIASEC Career Interest Profiling","sparkTitle":"Follow Your Interests","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Interactive introduction to the six interest areas"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add profile interpretation"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add career and course exploration"}],"goals":["riasec","interests","interest","career interests","what they enjoy","career","courses","profiling"],"aud":"students","slug":"follow-your-interests","fe":0,"sig":0,"kinds":["Profiling experience","Workshop"],"type":"Profiling experience"},{"id":"course-detective","t":"Course Detective","tag":"Compare the courses. Check the facts. Explain your choice.","hmw":"How might we help students compare post-secondary courses using evidence they can explain?","tags":["Pathway Research","Post-Secondary","ECG"],"syn":"Students create a side-by-side comparison of two programmes connected to one area of interest. They check relevant information against official sources and flag questions to verify with a counsellor or institution.","feat":["Identify course content and learning experiences.","Locate official entry information.","Compare two pathways on shared criteria.","Record a question that needs verification.","Explain a preference with evidence."],"pick":"want students to compare study options using evidence they can explain.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"aspire","alias":"Post-Secondary Pathway Research","sparkTitle":"Course Detective","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Guided course comparison"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add verification and a decision reflection"}],"goals":["course","courses","post-secondary","pathway","pathways","jc","polytechnic","ite","compare options","research","next step","subject choice"],"aud":"students","slug":"course-detective","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"application-story-lab","t":"Application Story Lab","tag":"Find the evidence. Tell the story. Make it fit.","hmw":"How might we help students write applications that show why their experiences matter?","tags":["Personal Statement","EAE","DSA","Applications"],"syn":"Students unpack sample application prompts, identify useful experiences and draft a response linking specific evidence to a course or talent area. They use feedback to revise it for clarity and relevance. Prompts can be adapted to EAE or DSA contexts.","feat":["Interpret what a prompt is asking.","Select an experience relevant to the opportunity.","Connect an action to learning or growth.","Explain their interest with specific evidence.","Revise a draft using feedback."],"pick":"want students to write an application that shows why their experience matters.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"aspire","alias":"Personal Statement Clinic","sparkTitle":"Application Story Lab","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Evidence mapping and first draft"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add a structured review and revision"}],"goals":["application","applications","personal statement","eae","dsa","essay","write-up","admissions"],"aud":"students","slug":"application-story-lab","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"interview-ready","t":"Interview Ready","tag":"Pick your stories. Structure your answer. Handle the follow-up.","hmw":"How might we help students answer interview questions with specific stories and handle follow-ups calmly?","tags":["Interview Skills","EAE","DSA","Admissions"],"syn":"Students practise different question types, organise responses around examples and complete a short mock interview. Targeted feedback informs a second answer or a personal rehearsal plan.","feat":["Recognise common question types.","Choose an example that fits the question.","Structure an answer clearly.","Respond thoughtfully to a follow-up.","Identify one improvement through mock interview feedback."],"pick":"want students to walk into an interview with specific stories and a way to handle follow-ups.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"aspire","alias":"Admissions Interview Practice","sparkTitle":"Interview Ready","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Question practice and drills"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add mock interview and feedback"}],"goals":["interview","interviews","eae","dsa","admissions","mock interview"],"aud":"students","slug":"interview-ready","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"skills-to-stories","t":"Skills to Stories","tag":"Audit your experiences. Pick the artefact. Caption the learning.","hmw":"How might we help students turn everyday experiences into evidence they can use again?","tags":["Portfolio","Evidence Building","Applications"],"syn":"Students audit experiences, select artefacts and write short captions explaining what they did, what changed and what the work shows. They assemble a small portfolio page for future conversations or applications.","feat":["Identify valuable experiences across settings.","Select an artefact that supports a claim.","Describe their own contribution.","Write a caption that explains learning or impact.","Assemble a starter evidence portfolio."],"pick":"want students to turn everyday experiences into evidence they can use again.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"aspire","alias":"Portfolio and Evidence Building","sparkTitle":"Skills to Stories","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Evidence audit and one artefact"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add a portfolio page and peer review"}],"goals":["portfolio","evidence","achievements","reflection","eae","dsa","applications","cca records"],"aud":"students","slug":"skills-to-stories","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"career-scene-investigation","t":"Career Scene Investigation","tag":"Decode the clues. Observe the work. Ask better questions.","hmw":"How might we make the world of work concrete through investigation rather than job lists?","tags":["Career Discovery","Learning Journey","World of Work"],"syn":"Teams decode location or workplace clues and record observations about the people, tasks and skills behind a role. The debrief separates what students observed from what they still want to investigate. Run it as a campus simulation or a supported field trail.","feat":["Observe how roles contribute to an organisation.","Identify a skill behind an everyday service.","Frame a respectful workplace question.","Distinguish an observation from an assumption.","Connect a discovery to one career inquiry."],"pick":"want students to investigate how real work happens and come back with better career questions.","for":"Secondary school students","format":"2-hour or 3-hour workshop","src":"spark","card":"aspire","alias":"Career Discovery Trail","sparkTitle":"Career Scene Investigation","dur":[{"m":120,"s":"2 h","l":"2-hour workshop","c":"Campus simulation and debrief"},{"m":180,"s":"3 h","l":"3-hour workshop","c":"Supported field trail subject to route and school arrangements"}],"goals":["workplace","world of work","career","careers","learning journey","field trip","industry","jobs"],"aud":"students","slug":"career-scene-investigation","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"level-up-leadership","t":"Level-Up Leadership","tag":"Lead by example. Bring others with you. Build a future worth working towards.","hmw":"How might we help every student grow from someone who lives the school’s values into someone who brings others together around a shared goal?","tags":["Cohort Leadership","Values in Action","Teamwork","Student Voice"],"syn":"This multi-year cohort programme adapts Jim Kouzes and Barry Posner’s Five Practices of Exemplary Leadership. Each stage focuses on one practice and two competencies students can demonstrate in class, CCA and school life. The journey starts with Model the Way and culminates in Inspire a Shared Vision.","feat":["Model the Way — Clarify Values and Align Values with Action. Turn a value into a visible commitment.","Enable Others to Act — Build Trust and Collaboration and Strengthen Others. Share decisions and give teammates responsibility with support.","Encourage the Heart — Recognise Contributions and Celebrate Values and Progress. Name the effort that helped a team move forward.","Challenge the Process — Spot Opportunities for Improvement and Experiment and Learn. Test a small change to a school routine.","Inspire a Shared Vision — Envision a Better Future and Enlist Others in the Vision. Listen to peers and invite them to shape a first step."],"pick":"want every student to practise leadership in everyday school life and build confidence year by year.","for":"Secondary school cohorts","format":"Multi-year cohort programme with five stages, aligned to the school’s cohort structure","src":"school","card":"lead","alias":"","dur":[{"m":99999,"s":"Multi-year","l":"Multi-year cohort programme","c":"Five stages, aligned to the school’s cohort structure."}],"goals":["leadership","lead","leaders","every student","whole cohort","cohort leadership","values","school values","student voice","years"],"aud":"students","slug":"level-up-leadership","fe":1,"sig":0,"kinds":["Multi-day or series","Leadership training","Cohort programme"],"type":"Leadership programme"},{"id":"the-leadership-challenge-playbook","t":"The Leadership Challenge Playbook","tag":"Earn trust. Develop your team. Lead change that matters.","hmw":"How might we help student leaders earn trust, develop their teams and turn what students care about into visible improvements?","tags":["Student Leadership","The Leadership Challenge","Team Development","Student Voice"],"syn":"Student councillors, prefects, CCA leaders and class leaders apply Kouzes and Posner’s Five Practices to real responsibilities. Teams rehearse accountability conversations, delegate with support and test an improvement. In the capstone they consult peers, pitch a shared vision and capture their standards, ownership and first milestone in a leadership playbook.","feat":["Model the Way — Clarify Values and Align Values with Action. Rehearse holding a friend to a fair team standard.","Enable Others to Act — Build Trust and Collaboration and Strengthen Others. Delegate a meaningful task and coach while the teammate retains ownership.","Encourage the Heart — Recognise Contributions and Celebrate Values and Progress. Debrief a project and name the work that made it succeed.","Challenge the Process — Spot Opportunities for Improvement and Experiment and Learn. Gather feedback and pilot one change.","Inspire a Shared Vision — Envision a Better Future and Enlist Others in the Vision. Use student input to pitch a goal and define who owns the next step."],"pick":"want student leaders to follow through, help teammates step up and turn student voice into school improvements.","for":"Secondary councillors, prefects, CCA leaders, class leaders and emerging student leaders","format":"Leadership camp or modular development series across the leadership term","src":"school","card":"lead","alias":"","dur":[{"m":720,"s":"Camp","l":"Leadership camp","c":"Camp length agreed with the school."},{"m":99998,"s":"Series","l":"Modular development series","c":"Runs across the leadership term."}],"goals":["leadership","student leaders","student council","councillors","prefects","cca leaders","class leaders","lead a team","leadership camp","accountability","delegate"],"aud":"students","slug":"the-leadership-challenge-playbook","fe":0,"sig":0,"kinds":["Multi-day or series","Leadership training","Cohort programme"],"type":"Leadership programme"},{"id":"golemans-six-leadership-styles","t":"Goleman’s Six Leadership Styles","tag":"Read the moment. Choose your approach. Lead the team you have.","hmw":"How might we help student leaders adapt how they lead when the team’s needs change?","tags":["Leadership Styles","Emotional Intelligence","Team Motivation","Coaching"],"syn":"Students explore Daniel Goleman’s six leadership styles through school simulations that change midstream. They assess urgency, team readiness and the need for input, then choose a style and observe what happens when they switch approaches.","feat":["Coercive — give direct instruction when immediate action is needed.","Authoritative — set a clear direction and explain why it matters.","Affiliative — rebuild relationships after tension.","Democratic — invite input before making a decision.","Pacesetting — demonstrate the standard and pace for a capable team.","Coaching — help a teammate build a skill through practice and feedback."],"pick":"want leaders who know when to step in, when to listen and when to give teammates ownership.","for":"Student councillors, prefects, CCA leaders, class leaders and emerging leaders","format":"Half-day workshop or full-day programme, suggested","src":"school","card":"lead","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":"Suggested format."},{"m":360,"s":"Full day","l":"Full-day programme","c":"Suggested format."}],"goals":["leadership styles","leadership","student leaders","adapt","coaching","team motivation","goleman","lead a team"],"aud":"students","slug":"golemans-six-leadership-styles","fe":0,"sig":0,"kinds":["Workshop","Leadership training"],"type":"Leadership programme"},{"id":"project-management","t":"Project Management","tag":"Turn a good idea into an event your team can deliver.","hmw":"How might we help student leaders take a school initiative from idea to execution while keeping people and deadlines on track?","tags":["Project Planning","Event Management","Delegation","Risk Management"],"syn":"Teams define success for a school initiative, build a delivery plan and respond to a realistic disruption such as a venue change or late delivery. They leave with a planning template for their next council, CCA or class initiative.","feat":["Define audience, outcomes, scope and constraints.","Work backwards from the date and assign milestones and owners.","Anticipate disruptions and rehearse adapting the plan.","Run a check-in and agree on the next action."],"pick":"want leaders to run school initiatives with clearer ownership and a plan the whole team can follow.","for":"Student councillors, CCA leaders, class leaders and event committees","format":"4-hour workshop or full-day programme","src":"school","card":"lead","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["project","projects","project management","event","events","planning","deadlines","ownership","delegation","student council","committee","initiative"],"aud":"students","slug":"project-management","fe":0,"sig":0,"kinds":["Workshop","Leadership training"],"type":"Leadership programme"},{"id":"mentoring","t":"Mentoring","tag":"Help juniors find their footing and take their next step.","hmw":"How might we equip student mentors to build trust and help younger peers become more confident and independent?","tags":["Peer Mentoring","Active Listening","Questioning","Feedback"],"syn":"Students rehearse welcoming a new student, supporting someone who has lost confidence and offering feedback after a difficult first attempt. They practise agreeing on next steps, following up and recognising when a teacher’s help is needed.","feat":["Build rapport and agree on how to check in.","Ask open questions and paraphrase to check understanding.","Help a mentee choose a manageable action.","Give supportive feedback and agree what to try next."],"pick":"want mentors to help juniors feel heard, find their footing and take their next step independently.","for":"Peer mentors, orientation leaders, buddy leaders and seniors supporting juniors","format":"4-hour workshop or full-day programme","src":"school","card":"lead","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["mentoring","mentor","mentors","peer mentors","buddy","orientation","juniors","peer support","listening"],"aud":"students","slug":"mentoring","fe":0,"sig":0,"kinds":["Workshop","Leadership training"],"type":"Leadership programme"},{"id":"facilitation-skills","t":"Facilitation Skills","tag":"Get the group talking. Keep it purposeful. Help everyone contribute.","hmw":"How might we help student leaders guide an activity so everyone can contribute and the group reaches a clear outcome?","tags":["Group Facilitation","Briefing","Participation","Debriefing"],"syn":"Students design and lead a short activity, practise responding to common group dynamics and debrief what happened. Feedback helps them sharpen their instructions, questioning and pacing.","feat":["Design an activity around a clear outcome.","Brief the purpose, task, timing and success criteria.","Invite quieter voices in and adapt when attention drops.","Debrief what happened, what the group learned and what it will do next."],"pick":"want student leaders to run discussions and activities that keep peers involved and end with a clear outcome.","for":"Orientation facilitators, camp leaders, CCA committee members and student facilitators","format":"4-hour workshop or full-day programme","src":"school","card":"lead","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["facilitation","facilitate","facilitators","orientation","camp leaders","debrief","discussion","participation"],"aud":"students","slug":"facilitation-skills","fe":0,"sig":0,"kinds":["Workshop","Leadership training"],"type":"Leadership programme"},{"id":"communication-and-conflict-management","t":"Communication and Conflict Management","tag":"Say what matters. Hear the other side. Agree on what happens next.","hmw":"How might we help student leaders address tension early and move their teams towards agreements they can follow through on?","tags":["Peer Leadership","Active Listening","Difficult Conversations","Conflict Management"],"syn":"Leaders rehearse conversations involving missed commitments, unclear ownership and peer disagreement. They practise raising concerns respectfully, listening when someone becomes defensive and agreeing on a fair next step.","feat":["Clarify what matters to each person.","Describe the behaviour and impact and make a specific request.","Explore options and agree responsibilities.","Follow up and recognise when a teacher should be involved."],"pick":"want student leaders to hold peers accountable with respect and keep teams working through disagreement.","for":"Student councillors, prefects, CCA leaders, class leaders and committee members","format":"4-hour workshop or full-day programme","src":"school","card":"lead","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["conflict","student leaders","accountability","difficult conversations","disagreement","hold peers accountable","communication","committee"],"aud":"students","slug":"communication-and-conflict-management","fe":0,"sig":0,"kinds":["Workshop","Leadership training"],"type":"Leadership programme"},{"id":"better-together","t":"Better Together","tag":"Build trust. Find your rhythm. Become a team.","hmw":"How might we help students build connections beyond their usual friendship groups so they feel comfortable working with different classmates?","tags":["Team Bonding","Class Cohesion","Collaboration","Trust"],"syn":"Students rotate through hands-on challenges that call for listening, planning, creativity and coordination. They reflect on whose contributions helped the team and what allowed it to recover when a plan changed. The programme ends with a team agreement they can take into their next group task.","feat":["Connect with classmates outside usual friendship groups.","Rotate roles so different students get to lead and contribute.","Practise following through and sharing information others need.","Agree on one or two habits the team will put into practice."],"pick":"want students to know more of their classmates and have shared habits to rely on when the next group task gets difficult.","for":"Secondary school classes, cohorts, CCAs and student teams","format":"Half-day workshop or full-day programme. Full day adds a longer mission and another round of practice.","src":"school","card":"connect","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":"Adds a longer mission and another round of practice."}],"goals":["team bonding","bonding","class bonding","teamwork","trust","friendship groups","new classmates","cohesion","work together","settle in","make friends","belong","class"],"aud":"students","slug":"better-together","fe":1,"sig":0,"kinds":["Workshop","Cohort programme"],"type":"Workshop"},{"id":"communication","t":"Communication","tag":"Say it clearly. Listen closely. Check that it landed.","hmw":"How might we help students express what they mean and check that everyone knows what to do next?","tags":["Interpersonal Communication","Active Listening","Feedback","Teamwork"],"syn":"Students give instructions, paraphrase what they hear and ask clarifying questions in partner challenges. They practise making a request, giving feedback and adapting a message for a classmate, a team or a teacher. A final task tests whether the group can pass information accurately and agree who owns each action.","feat":["Structure a clear message around purpose, details and action.","Paraphrase and check meaning.","Adjust tone and detail for the audience.","Describe a behaviour, its impact and a practical next step when giving feedback."],"pick":"want students to give instructions others can follow and catch misunderstandings during group work.","for":"Secondary students, class committees, CCAs and student leaders","format":"4-hour workshop","src":"school","card":"connect","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""}],"goals":["communication","communicate","instructions","listening","feedback","misunderstanding","group work","clarity"],"aud":"students","slug":"communication","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"conflict-management","t":"Conflict Management","tag":"Address tension early. Hear both sides. Agree on what happens next.","hmw":"How might we help students handle disagreements respectfully and reach agreements they can follow through on?","tags":["Conflict Management","Difficult Conversations","Peer Relationships","Accountability"],"syn":"Students work through situations such as missed deadlines, disputes over responsibilities and misunderstood messages. They practise raising the issue, checking assumptions, listening to each person’s concerns and agreeing on a next step. They also rehearse when to pause and involve a trusted adult.","feat":["Separate observations from assumptions.","Describe the issue and make a concrete request.","Explore options and agree what each person will do.","Set a check-in and identify when adult support is needed."],"pick":"want students to raise awkward issues early and leave difficult conversations with a workable agreement.","for":"Secondary classes, student leaders, peer support leaders and CCA teams","format":"4-hour workshop","src":"school","card":"connect","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""}],"goals":["conflict","conflicts","disagreement","disagreements","disagree","argue","arguments","fallout","difficult conversations","peer relationships","work better with classmates","get along","resolve","missed deadlines"],"aud":"students","slug":"conflict-management","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"presentation-dynamics","t":"Presentation Dynamics","tag":"Make your point. Hold the room. Give people a reason to act.","hmw":"How might we help students present an idea so their audience understands it, remembers it and knows what to do with it?","tags":["Public Speaking","Storytelling","Pitching","Audience Engagement"],"syn":"Students prepare a briefing, pitch or class presentation around one clear message. They use a relevant example, practise voice and body language, then present, get feedback and deliver a revised version. They also rehearse answering a follow-up question.","feat":["Build around one central message.","Give the audience a reason to listen and finish with a clear takeaway or ask.","Use pace, pauses and emphasis to guide attention.","Refine the presentation after feedback and practise handling questions."],"pick":"want students to explain ideas confidently and finish with a point people remember.","for":"Secondary students and student leaders preparing for presentations, briefings or pitches","format":"4-hour workshop. A full-day option was also developed for student leadership groups.","src":"school","card":"connect","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":""},{"m":360,"s":"Full day","l":"Full-day option","c":"Developed for student leadership groups."}],"goals":["public speaking","presentation","presentations","present","pitch","pitching","speak","speaking","storytelling","confidence","briefing"],"aud":"students","slug":"presentation-dynamics","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"social-etiquette","t":"Social Etiquette","tag":"Make a confident introduction. Keep a conversation going. Put others at ease.","hmw":"How might we help students feel at ease in unfamiliar social settings and make others feel included?","tags":["Social Etiquette","Conversation Skills","Networking","Professional Presence"],"syn":"Students practise being a guest, a host and a newcomer at school events, learning journeys and workplace visits. They rehearse entering a conversation, introducing others, noticing who’s left out and thanking a host.","feat":["Introduce yourself and connect two people with a useful detail.","Start, join and leave conversations politely.","Adjust tone, language and phone use to the setting.","Welcome a newcomer and thank a host."],"pick":"want students to walk into an unfamiliar room knowing how to connect and include others.","for":"Secondary and post-secondary students, student leaders and cohorts preparing for formal events","format":"4-hour workshop, suggested","src":"school","card":"connect","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":"Suggested format."}],"goals":["social etiquette","etiquette","manners","networking","introductions","formal events","conversation","first impressions","hosting"],"aud":"students","slug":"social-etiquette","fe":0,"sig":0,"kinds":["Workshop","Cohort programme"],"type":"Workshop"},{"id":"dining-etiquette","t":"Dining Etiquette","tag":"Settle in at the table. Share a meal with confidence.","hmw":"How might we help students feel comfortable at a hosted meal so they can enjoy the conversation and dine considerately?","tags":["Dining Etiquette","Table Manners","Guest Etiquette","Professional Presence"],"syn":"Using a guided table-setting and dining simulation, students practise arriving, taking a seat, using utensils, sharing dishes and thanking their host. They consider how expectations vary across plated and shared dining settings.","feat":["Navigate a place setting and follow the host’s cues.","Practise serving and sharing dishes considerately.","Raise dietary requirements discreetly and interact politely with staff.","Rehearse a hosted meal from arrival to farewell."],"pick":"want students to handle common dining situations with confidence and give their attention to the people around the table.","for":"Upper secondary and post-secondary students","format":"4-hour workshop, suggested. Dining simulation or hosted practice meal subject to venue arrangements.","src":"school","card":"connect","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop","c":"Suggested format. Dining simulation or hosted practice meal subject to venue arrangements."}],"goals":["dining etiquette","dining","table manners","etiquette","formal dinner","meal","graduation dinner","hosted meal"],"aud":"students","slug":"dining-etiquette","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"human-centred-design-thinking","t":"Human-Centred Design Thinking","tag":"Listen first. Design for real needs. Test what works.","hmw":"How might we help students understand the people affected by a problem and design a solution they can use?","tags":["Design Thinking","Empathy","Problem Framing","Prototyping","User Testing"],"syn":"Students tackle a school challenge by speaking with people who experience it, framing a How Might We question and generating several approaches. They build a simple prototype, watch someone try it and improve it based on what they observe.","feat":["Listen and observe to identify what people need.","Frame a focused problem with room for different solutions.","Generate options and make one tangible.","Test a prototype and connect the improvement to user feedback."],"pick":"want students to ask better questions before deciding what to build and use feedback to improve it.","for":"Secondary students, student leaders and school or community project teams","format":"4-hour workshop or half-day programme","src":"school","card":"connect","alias":"","dur":[{"m":240,"s":"4 h","l":"4-hour workshop or half-day programme","c":""}],"goals":["design thinking","problem solving","empathy","prototype","innovation","community","school project","users","problem"],"aud":"students","slug":"human-centred-design-thinking","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"everyone-in","t":"Everyone In","tag":"Notice who is left out. Make the invitation. Build the habit.","hmw":"How might we help students notice small patterns of exclusion and turn belonging into everyday behaviour?","tags":["Belonging","Inclusion","Class Culture"],"syn":"Students examine familiar scenes from group work and CCAs and identify where a small action could help someone participate. They rehearse inclusive responses and agree on a class practice to test.","feat":["Recognise subtle exclusion.","Identify barriers to joining in.","Practise a concrete invitation.","Respond constructively when someone is left out.","Agree on one inclusive group habit."],"pick":"want students to turn belonging into everyday behaviours they can practise.","for":"Secondary school students","format":"60-minute or 90-minute workshop","src":"spark","card":"connect","alias":"Belonging and Inclusion","sparkTitle":"Everyone In","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Scenario exploration"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add role-play and a class commitment"}],"goals":["belonging","belong","inclusion","inclusive","exclusion","left out","cliques","new friends","make friends","settle in","class bonding","fit in","new class"],"aud":"students","slug":"everyone-in","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"think-before-you-tap","t":"Think Before You Tap","tag":"Check the context. Consider the audience. Reply with care.","hmw":"How might we help students make more thoughtful choices about what they post, share and reply to?","tags":["Digital Citizenship","Cyber Wellness","Judgement"],"syn":"Students work through fictional chats and feeds, compare possible responses and decide what to check before posting or sharing. They practise responding to a misleading message and considering who may see their digital actions.","feat":["Check context before forwarding.","Consider who might see a post.","Recognise when a public reply could escalate a situation.","Draft a considered response.","Choose a practical habit for sharing responsibly."],"pick":"want students to make more thoughtful choices about what they post, share and reply to.","for":"Secondary school students","format":"60-minute or 90-minute workshop","src":"spark","card":"connect","alias":"Digital Citizenship and Judgement","sparkTitle":"Think Before You Tap","dur":[{"m":60,"s":"60 min","l":"60-minute workshop","c":"Decision scenarios"},{"m":90,"s":"90 min","l":"90-minute workshop","c":"Add response practice and personal reflection"}],"goals":["digital citizenship","cyber wellness","online","social media","posting","group chat","digital footprint","misinformation","screen"],"aud":"students","slug":"think-before-you-tap","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"network-naturally","t":"Network Naturally","tag":"Introduce yourself. Ask a real question. Follow up naturally.","hmw":"How might we help students start useful conversations with unfamiliar adults and peers without it feeling forced?","tags":["Networking","Rapport","Conversation Skills"],"syn":"Students practise a short personal introduction, ask a purposeful question and listen for a genuine point of connection. A rotating conversation challenge lets them try different openings and close with a natural follow-up.","feat":["Introduce themselves in 30 seconds.","Ask a question suited to the other person.","Listen for a shared interest or experience.","End a conversation considerately.","Write a relevant follow-up message."],"pick":"want students to start useful conversations at events with confidence and curiosity.","for":"Secondary school students","format":"90-minute or 2-hour workshop","src":"spark","card":"connect","alias":"Networking and Rapport","sparkTitle":"Network Naturally","dur":[{"m":90,"s":"90 min","l":"90-minute workshop","c":"Introduction and conversation rounds"},{"m":120,"s":"2 h","l":"2-hour workshop","c":"Add a networking simulation and feedback"}],"goals":["networking","network","rapport","conversation","conversations","introduce themselves","talk to adults","events"],"aud":"students","slug":"network-naturally","fe":0,"sig":0,"kinds":["Workshop"],"type":"Workshop"},{"id":"strengths-launchpad","t":"Strengths Launchpad","tag":"Know what you bring. Draw on what others do well.","hmw":"How might we help teachers use their strengths more deliberately in the classroom and in how they work with colleagues?","tags":["CliftonStrengths","Strengths Development","Teacher Growth","Collaboration"],"syn":"Teachers use their CliftonStrengths Top 5 to recognise contributions they make in teaching and teamwork, including under pressure. Teams map complementary talents and apply the insights to a real task, such as planning a common assessment or onboarding a colleague.","feat":["Connect talent themes to evidence from your work.","Identify when your familiar approach helps and when to adapt.","Map complementary contributions in your team.","Choose one upcoming task where you’ll apply a talent deliberately."],"pick":"want teachers to articulate what they bring and make better use of each other’s strengths.","for":"Teachers, professional learning teams and department leaders","format":"Half-day workshop or full-day programme","src":"school","card":"edu","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["teachers","staff","cliftonstrengths","strengths","collaboration","teacher growth","department"],"aud":"staff","slug":"strengths-launchpad","fe":1,"sig":0,"kinds":["Profiling experience","Staff professional learning"],"type":"Profiling experience"},{"id":"teachers-team-bonding","t":"Teachers’ Team Bonding","tag":"Get to know the colleagues you work alongside.","hmw":"How might we help teachers connect across departments, year levels and roles so it’s easier to reach out during the school year?","tags":["Staff Bonding","Staff Retreat","Connection","School Community"],"syn":"Mixed teams take on light-hearted challenges and guided conversations. Colleagues who rarely work together share experiences and discover interests and contributions that don’t usually come up in their day-to-day work.","feat":["Mix staff across departments and roles.","Use stories and guided prompts to build familiarity.","Create shared experiences through challenges with several ways to participate."],"pick":"want a staff bonding day that helps teachers return to school knowing more colleagues they’d feel comfortable approaching.","for":"Whole-school staff, departments and newly formed teams","format":"Half-day workshop or full-day programme","src":"school","card":"edu","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["staff bonding","bonding","staff retreat","teachers","staff","colleagues","connect","departments","team bonding"],"aud":"staff","slug":"teachers-team-bonding","fe":0,"sig":0,"kinds":["Staff professional learning"],"type":"Staff professional learning"},{"id":"stronger-together-teachers-team-building","t":"Stronger Together · Teachers’ Team Building","tag":"Build trust. Clarify how you work. Follow through together.","hmw":"How might we help staff teams work through unclear roles, competing priorities and pressure while maintaining trust?","tags":["Staff Team Building","Trust","Role Clarity","Team Agreements"],"syn":"Teams tackle a simulation with incomplete information and changing constraints. They debrief decisions, handovers and patterns of participation, then apply the observations to a real project or recurring issue and write a working agreement.","feat":["Observe how the team makes decisions under pressure.","Clarify who owns decisions and how work is handed over.","Practise raising concerns and asking for help early.","Agree on behaviours to test and a date to review them."],"pick":"want staff teams to leave with clearer responsibilities and practical agreements for their next project.","for":"Departments, year teams, leadership teams and cross-functional committees","format":"Half-day workshop or full-day programme","src":"school","card":"edu","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["staff team","teachers","team building","trust","roles","role clarity","working agreements","department","work better together","follow through"],"aud":"staff","slug":"stronger-together-teachers-team-building","fe":0,"sig":0,"kinds":["Staff professional learning"],"type":"Staff professional learning"},{"id":"teaching-with-ai","t":"Teaching with AI","tag":"Start with the learning goal. Build with AI. Review before you teach.","hmw":"How might we help teachers use AI to reduce preparation time and create resources aligned to student needs?","tags":["Generative AI","Lesson Design","Differentiation","Assessment"],"syn":"Teachers bring an upcoming lesson, choose a suitable task and use AI to draft and refine materials. They check accuracy, accessibility and alignment to the learning goal before leaving with a classroom-ready resource and a repeatable workflow.","feat":["Choose a suitable task such as differentiated practice or an assessment draft.","Prompt with the learner level, objective and success criteria.","Review accuracy, accessibility and the thinking required.","Create a reviewed resource and keep the prompts needed to adapt it."],"pick":"want teachers to leave with a resource they have checked and an AI workflow they can use again the following week.","for":"Teachers, curriculum teams and ICT or EdTech leads","format":"Half-day workshop or full-day programme","src":"school","card":"edu","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["teachers","ai","lesson planning","resources","differentiation","assessment","preparation time","edtech"],"aud":"staff","slug":"teaching-with-ai","fe":0,"sig":0,"kinds":["Staff professional learning"],"type":"Staff professional learning"},{"id":"gamification-for-teachers","t":"Gamification for Teachers","tag":"Make the learning the challenge.","hmw":"How might we help teachers design game-based activities that get students practising the skill the lesson calls for?","tags":["Gamification","Game-Based Learning","Lesson Design","Formative Assessment"],"syn":"Teachers play short learning games and examine what the rules prompt learners to do. They redesign an activity from their own teaching, playtest it with colleagues and plan how to tell what students learned.","feat":["Match the game mechanic to the intended knowledge or skill.","Give everyone a way to participate and improve through feedback.","Prototype and simplify the rules after a playtest.","Plan a debrief or quick check for learning."],"pick":"want teachers to build games that give students more reasons to think, practise and try again.","for":"Teachers, curriculum teams and professional learning communities","format":"Half-day workshop or full-day programme","src":"school","card":"edu","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["teachers","gamification","games","game-based learning","engagement","lesson design","engaging"],"aud":"staff","slug":"gamification-for-teachers","fe":0,"sig":0,"kinds":["Staff professional learning"],"type":"Staff professional learning"},{"id":"facilitating-interactive-learning-experiences","t":"Facilitating Interactive Learning Experiences","tag":"Ask better questions. Bring more students in. Turn activity into learning.","hmw":"How might we help teachers lead discussions and activities where more students contribute and leave with clearer understanding?","tags":["Facilitation","Questioning","Classroom Discussion","Experiential Learning"],"syn":"Teachers redesign a segment of an upcoming lesson and facilitate it with peers. They use feedback on instructions, questioning, group dynamics and debriefing to strengthen the connection between the activity and what learners take from it.","feat":["Choose an interaction that makes student thinking visible.","Brief clearly and use participation structures that invite more voices.","Adapt when discussion stalls, one voice dominates or groups finish at different times.","Debrief how the experience connects to a concept or future choice."],"pick":"want teachers to lead interactive lessons where more students contribute and can explain what they learned.","for":"Teachers, teacher leaders and staff facilitating student or professional learning","format":"Half-day workshop or full-day programme","src":"school","card":"edu","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["teachers","facilitation","questioning","discussion","participation","interactive","experiential learning","engagement"],"aud":"staff","slug":"facilitating-interactive-learning-experiences","fe":0,"sig":0,"kinds":["Staff professional learning"],"type":"Staff professional learning"},{"id":"executive-function","t":"Executive Function","tag":"Help students start tasks, organise their work and follow through.","hmw":"How might we help teachers see where students get stuck between understanding a task and completing it?","tags":["Executive Function","Task Initiation","Planning","Working Memory","Self-Monitoring"],"syn":"Teachers examine the executive demands of a real assignment or routine. They redesign it with supports such as a visible first step, checklist, interim deadline or modelled think-aloud, then plan when to adjust or gradually withdraw those supports.","feat":["Identify what a learner must remember, organise, start and monitor.","Use prompts and models where students tend to stall.","Build in routines for tracking and checking progress.","Decide what evidence signals readiness for greater independence."],"pick":"want teachers to use practical classroom routines that help students manage more of their own work.","for":"Primary and secondary teachers, form teachers, year heads and learning support teams","format":"Half-day workshop or full-day programme","src":"school","card":"edu","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["teachers","executive function","task initiation","planning","organisation","working memory","learning support","start tasks","follow through"],"aud":"staff","slug":"executive-function","fe":0,"sig":0,"kinds":["Staff professional learning"],"type":"Staff professional learning"},{"id":"the-leadership-challenge-for-teachers","t":"The Leadership Challenge for Teachers","tag":"Lead by example. Develop colleagues. Bring people together around a shared goal.","hmw":"How might we equip teachers to lead improvement by earning trust, building ownership and turning a shared priority into action?","tags":["Teacher Leadership","The Leadership Challenge","Team Development","School Improvement"],"syn":"Teachers apply Jim Kouzes and Barry Posner’s Five Practices of Exemplary Leadership to an initiative they already lead or plan to lead. They begin with Model the Way and end with Inspire a Shared Vision, leaving with a specific leadership action and a conversation they’re ready to have.","feat":["Model the Way — clarify values and match your actions to what you ask of colleagues.","Enable Others to Act — build trust and give colleagues ownership and support.","Encourage the Heart — recognise contributions and celebrate meaningful progress.","Challenge the Process — pilot an improvement and learn from feedback.","Inspire a Shared Vision — involve colleagues in shaping what better could look like."],"pick":"want teacher leaders to turn a school priority into work colleagues understand, help shape and feel responsible for.","for":"Teacher leaders, senior and lead teachers, heads of department, year heads and aspiring middle leaders","format":"Half-day workshop or full-day programme","src":"school","card":"edu","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["teachers","teacher leaders","middle leaders","hod","leadership","school improvement","lead colleagues"],"aud":"staff","slug":"the-leadership-challenge-for-teachers","fe":0,"sig":0,"kinds":["Staff professional learning"],"type":"Staff professional learning"},{"id":"culture-building","t":"Culture Building","tag":"Make school values visible in the way staff work together.","hmw":"How might we help school teams translate the culture they aspire to into behaviours staff can see, practise and reinforce?","tags":["School Culture","Shared Values","Staff Norms","Leadership Alignment"],"syn":"Staff examine everyday moments such as onboarding, meetings and recognition. They identify practices worth carrying forward, choose a value they want to make more visible and design a routine that reinforces it. They agree who will model it and how to check what staff experience over time.","feat":["Use staff stories to identify what already supports the culture and what needs attention.","Define what a chosen value looks and sounds like in daily work.","Design a routine that reinforces it.","Assign responsibility and decide how to track whether it takes hold."],"pick":"want staff to experience school values in how decisions are made, how people are supported and how good work is recognised.","for":"School leadership teams, middle leaders, culture committees and whole-school teams","format":"Half-day workshop or full-day programme","src":"school","card":"edu","alias":"","dur":[{"m":240,"s":"Half day","l":"Half-day workshop","c":""},{"m":360,"s":"Full day","l":"Full-day programme","c":""}],"goals":["school culture","culture","values","staff","norms","school leaders","leadership team","whole-school"],"aud":"staff","slug":"culture-building","fe":0,"sig":0,"kinds":["Staff professional learning"],"type":"Staff professional learning"}]};
+const CARD={
+ reveal:{L:'R',name:'Reveal',sub:'Your Strengths',c:'#C8F031',on:'#111',img:'assets/55037674ed6c.jpg',alt:'Illustration of three secondary school students at a table of strengths cards. One holds up a lime card with a star, delighted, as her classmates point and smile.',tag:'Name what you do well. Put it to work.',intro:'Profiling experiences and strengths workshops that help students recognise their talents, character and working style, and use them with intent.'},
+ discover:{L:'D',name:'Discover',sub:'Your Self',c:'#D77CF2',on:'#111',tag:'Understand what you feel. Choose how you respond.',intro:'Social and emotional learning built around moments students recognise: strong feelings, pressure, setbacks, boundaries and everyday decisions about money and life.'},
+ perform:{L:'P',name:'Perform',sub:'At Your Peak',c:'#2F5CFF',on:'#fff',tag:'Make study time count. Think it through.',intro:'Learning-science methods, focus routines and clear thinking that help students study, revise and make decisions under pressure.'},
+ aspire:{L:'A',name:'Aspire',sub:'For Your Dream',c:'#FFC92B',on:'#111',tag:'Explore the work. Compare the pathways. Make your next move.',intro:'Education and career guidance, workplace immersion, and venture and creator challenges that connect who students are with where they want to go.'},
+ lead:{L:'L',name:'Lead',sub:'Your Team',c:'#FF8A1F',on:'#111',tag:'Earn trust. Develop your team. Lead change that matters.',intro:'Leadership for whole cohorts and appointed student leaders, from leading by example to running projects, mentoring juniors and handling tension.'},
+ connect:{L:'C',name:'Connect',sub:'With the Community',c:'#7FE2B4',on:'#111',tag:'Speak up. Bring people in. Put others at ease.',intro:'Communication, teamwork, etiquette and community problem-solving that help students work with classmates and connect with people beyond school.'},
+ edu:{L:'E',name:'Educators Playbook',sub:'For Teachers and School Teams',c:'#FF6F61',on:'#111',tag:'Connect as a staff. Sharpen your practice. Lead the culture.',intro:'Professional learning that helps teachers work better together, bring practical techniques into their next lesson and lead improvement across the school.'}
+};
+const ORDER=['reveal','discover','perform','aspire','lead','connect','edu'];
+const KINDS=['Workshop','Profiling experience','Cohort programme','Multi-day or series','Leadership training','Staff professional learning'];
+const SIMG={"revise": "assets/2cd774ceee34.webp", "lead": "assets/43262ecca050.webp", "strengths": "assets/ffb24ca7436b.webp", "eae": "assets/f9a86e2b2741.webp", "staff": "assets/908a66068d5a.webp"};
+const START=[
+ {d:'Help students revise smarter for the national exams',id:'accelerated-peak-performance',t:'Accelerated Learning',l:'Build a revision timetable and practise recalling key ideas from memory.',img:'revise',alt:'Photo of three students at a library table, one thinking aloud while a classmate writes in a revision planner.'},
+ {d:'Get students ready for EAE and DSA applications',id:'ecg-launchpad',t:'ECG Launchpad',l:'Build a portfolio, sharpen their personal statement and practise answering interview questions.',img:'eae',alt:'Photo of a student presenting his bridge project portfolio to an educator across a table.'},
+ {d:'Help students step up and lead',id:'level-up-leadership',t:'Level-Up Leadership',l:'Practise taking initiative, making decisions and getting teammates involved.',img:'lead',alt:'Photo of four students around a planning sheet as one hands a marker to a teammate.'},
+ {d:'Help students discover what they do best',id:'cliftonstrengths',t:'CliftonStrengths',l:'Name their natural talents and use them in class, CCAs and group projects.',img:'strengths',alt:'Photo of a student smiling at a card in her hand while a classmate looks on.'},
+ {d:'Help staff work better across teams',id:'stronger-together-teachers-team-building',t:'Stronger Together',l:'Build trust across departments and agree on practical ways to support one another.',img:'staff',alt:'Photo of four teachers laughing together around a table with a notebook and sticky notes.'}
+];
+const PROGS=DATA.progs;
+const PIMG={"cliftonstrengths": {"src": "assets/7f3ac788c78a.webp", "fx": "50%", "alt": "Illustration of three classmates comparing their strengths reports, pointing at the bar charts and chatting excitedly."}, "high5-strengths": {"src": "assets/c6517097174f.webp", "fx": "52%", "alt": "Illustration of students playing basketball on a school court, passing the ball as classmates cheer."}, "tetramap": {"src": "assets/5a9eff3d9b24.webp", "fx": "50%", "alt": "Illustration of four students in a school garden discussing four cards showing a mountain, wind, water and fire."}, "disc-personality-profiling": {"src": "assets/bd207753ec5c.webp", "fx": "50%", "alt": "Illustration of three students chatting over lunch trays in a busy school canteen."}, "via-character-strengths": {"src": "assets/44dbfb295a12.webp", "fx": "55%", "alt": "Illustration of students seated in a circle as one shares her view and the others listen."}, "strengths-based-learning-toolkit": {"src": "assets/90da0129efdb.webp", "fx": "55%", "alt": "Illustration of five students around a library table, one pointing at a workbook of worked examples while a classmate explains and another holds up a flashcard."}, "strengths-based-leadership": {"src": "assets/acb0a0955636.webp", "fx": "45%", "alt": "Illustration of students setting up a school event, as one student leader hands a clipboard to a teammate while others arrange chairs and a welcome table."}};
+for(const p of PROGS){const m=PIMG[p.id];if(m){p.img=m.src;p.fx=m.fx;p.alt=m.alt}}
+const BYID=Object.fromEntries(PROGS.map(p=>[p.id,p]));
+
+/* ---------- helpers ---------- */
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9+\- ]+/g,' ').replace(/\s+/g,' ').trim();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let store=null;try{store=localStorage;store.setItem('_t','1');store.removeItem('_t')}catch(e){store=null}
+const load=(k,d)=>{try{const v=store&&store.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{store&&store.setItem(k,JSON.stringify(v))}catch(e){}};
+const cardName=k=>CARD[k].name+(k==='edu'?'':' · '+CARD[k].sub);
+const firstSentence=s=>(s.match(/^.*?[.!?](\s|$)/)||[s])[0].trim();
+const cap=s=>s.replace(/^./,c=>c.toUpperCase());
+
+/* generated block art */
+function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function art(seed,cols,rows,c){
+ const r=rng(hash(seed)),s=40,P=['#111111','#ffffff',c];let o='';
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  const X=x*s,Y=y*s,bi=r()<.55?2:(r()<.5?0:1);let fi=Math.floor(r()*3);if(fi===bi)fi=(fi+1+Math.floor(r()*2))%3;
+  const bg=P[bi],f=P[fi],k=Math.floor(r()*9),rot=Math.floor(r()*4)*90,cx=X+s/2,cy=Y+s/2,tr=`transform="rotate(${rot} ${cx} ${cy})"`;
+  o+=`<rect x="${X}" y="${Y}" width="${s}" height="${s}" fill="${bg}"/>`;
+  if(k===0)o+=`<path d="M${X} ${Y}L${X+s} ${Y}A${s} ${s} 0 0 1 ${X} ${Y+s}Z" fill="${f}" ${tr}/>`;
+  else if(k===1)o+=`<path d="M${X} ${Y+s}A${s/2} ${s/2} 0 0 1 ${X+s} ${Y+s}Z" fill="${f}" ${tr}/>`;
+  else if(k===2)o+=`<circle cx="${cx}" cy="${cy}" r="${s*.36}" fill="${f}"/>`;
+  else if(k===3)o+=`<path d="M${X} ${Y}L${X+s} ${Y}L${X} ${Y+s}Z" fill="${f}" ${tr}/>`;
+  else if(k===4)for(let i=0;i<3;i++)o+=`<rect x="${X}" y="${Y+5+i*12}" width="${s}" height="6" fill="${f}" ${tr}/>`;
+  else if(k===5)o+=`<circle cx="${cx}" cy="${cy}" r="${s*.16}" fill="${f}"/>`;
+  else if(k===6)o+=`<rect x="${X}" y="${Y}" width="${s/2}" height="${s}" fill="${f}" ${tr}/>`;
+  else if(k===7)o+=`<circle cx="${cx}" cy="${cy}" r="${s*.36}" fill="none" stroke="${f}" stroke-width="6"/>`;
+ }
+ return `<svg viewBox="0 0 ${cols*s} ${rows*s}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${o}</svg>`;
+}
+const cv=k=>`--c:${CARD[k].c};--on:${CARD[k].on}`;
+const media=(p,cols,rows,seed)=>p.img?`<img src="${p.img}" alt="${esc(p.alt)}" style="object-position:${p.fx} 50%" loading="lazy" decoding="async">`:art(seed||p.id,cols,rows,CARD[p.card].c);
+
+/* ---------- state ---------- */
+const S={tab:'all',q:'',dur:'any',type:'any',open:new Set(),saved:load('aktivate.shortlist.v2',[])};
+S.saved=Array.isArray(S.saved)?S.saved.filter(x=>x&&BYID[x.id]):[];
+const isSaved=id=>S.saved.some(x=>x.id===id);
+
+/* ---------- hero deck ---------- */
+const tilt=[[-13,22],[-8.5,9],[-4,2],[0,0],[4,2],[8.5,9],[13,22]];
+$('#deck').innerHTML=ORDER.map((k,i)=>`<button class="fan" type="button" data-pill="${k}" style="${cv(k)};--r:${tilt[i][0]}deg;--y:${tilt[i][1]}px;--i:${i}" aria-label="Browse ${esc(cardName(k))}"><span class="ar">${art('fan'+k,4,1,CARD[k].c)}</span><span class="L" aria-hidden="true">${CARD[k].L}</span><span class="nm">${esc(k==='edu'?'Educators':CARD[k].name)}<small>${esc(k==='edu'?'Playbook':CARD[k].sub)}</small></span></button>`).join('');
+$('#strip').innerHTML=ORDER.map(k=>`<button type="button" data-pill="${k}" style="${cv(k)}" aria-label="Browse ${esc(cardName(k))}">${CARD[k].L}</button>`).join('');
+
+/* ---------- brief form ---------- */
+const F={role:$('#role'),format:$('#format'),level:$('#level'),outcome:$('#outcome'),time:$('#time')};
+const DEF={role:'Level Head',format:'Workshop',level:'2',outcome:'manage disagreements and work better with classmates',time:'240'};
+const EX=[
+ {label:'Help Sec 1s settle in',v:{role:'Year Head',format:'Cohort programme',level:'1',outcome:'connect beyond their primary school friends and feel they belong in their new class',time:'240'}},
+ {label:'Grow our student leaders',v:{role:'CCA Teacher',format:'Leadership training',level:'3',outcome:'lead their CCA teams, follow through on projects and hold peers accountable',time:'360'}},
+ {label:'Prepare Sec 4s for EAE',v:{role:'ECG Counsellor',format:'Multi-day or series',level:'4',outcome:'explain their strengths with evidence and prepare for EAE and DSA interviews',time:'1080'}},
+ {label:'Help our staff work better together',v:{role:'School Leader',format:'Staff professional learning',level:'staff',outcome:'connect across departments and agree clearer ways of working',time:'240'}}
+];
+function sizeSel(){const m=sizeSel.m||(sizeSel.m=document.body.appendChild(Object.assign(document.createElement('span'),{className:'sel',style:'position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0'})));m.setAttribute('aria-hidden','true');const mob=matchMedia('(max-width:640px)').matches;$$('.brief select.sel').forEach(el=>{if(mob){el.style.width='';return}m.style.fontSize=getComputedStyle(el).fontSize;m.textContent=el.options[el.selectedIndex].text;el.style.width=Math.ceil(m.getBoundingClientRect().width+4)+'px'})}
+function syncWords(){$('#art').textContent=/^(ECG|HOD|Other)/.test(F.role.value)?'an':'a';$('#who').textContent=F.level.value==='staff'?'teachers':'students';sizeSel()}
+function setBrief(v,flash){for(const k in F){if(v[k]==null)continue;if(F[k].value!==String(v[k])){F[k].value=v[k];if(F[k].value!==String(v[k]))continue;if(flash){F[k].classList.remove('flash');void F[k].offsetWidth;F[k].classList.add('flash');setTimeout(()=>F[k].classList.remove('flash'),700)}}}syncWords();grow();save('aktivate.brief.v2',getBrief())}
+const getBrief=()=>({role:F.role.value,format:F.format.value,level:F.level.value,outcome:F.outcome.value.trim(),time:F.time.value});
+function grow(){F.outcome.style.height='auto';F.outcome.style.height=F.outcome.scrollHeight+'px'}
+setBrief(Object.assign({},DEF,load('aktivate.brief.v2',{})),false);
+$('#examples').insertAdjacentHTML('beforeend',EX.map((e,i)=>`<button class="chip" type="button" data-ex="${i}">${esc(e.label)}</button>`).join(''));
+$('#examples').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){setBrief(EX[+b.dataset.ex].v,true);$('#err').textContent=''}});
+for(const k in F)F[k].addEventListener(k==='outcome'?'input':'change',()=>{if(k==='outcome'){grow();$('#err').textContent=''}else syncWords();save('aktivate.brief.v2',getBrief());updateMail()});
+addEventListener('resize',()=>{grow();sizeSel()});if(document.fonts)document.fonts.ready.then(sizeSel);
+const levelTxt=v=>v==='staff'?'teachers and school staff':v==='post'?'post-secondary students':v==='0'?'mixed secondary levels':'Secondary '+v;
+const timeTxt=v=>({'60':'60 minutes','90':'90 minutes','120':'2 hours','180':'3 hours','240':'half a day','360':'a full day','1080':'2 to 3 days','99999':'a series across the year','0':'flexible time'})[v]||'flexible time';
+const fmtTxt=v=>({'Workshop':'a workshop','Cohort programme':'a cohort programme','Multi-day or series':'a camp or multi-day programme','Leadership training':'student leadership training','Profiling experience':'a profiling experience','Staff professional learning':'staff professional learning','Open':'open to suggestions'})[v]||v;
+
+/* ---------- matching ---------- */
+const STOP=new Set('i we my our the a an and or to of for in on at with be is are can more better their them they students student want would like help how what that this so get able will well good also into from as by about some just really things thing be become do make feel teachers teacher staff'.split(' '));
+const GENERIC=new Set('improve improved grow growth develop development holistic skills skill learn learning engaged engagement engaging fun enjoy best potential succeed success better outcomes life lives everything something'.split(' '));
+const stem=w=>w.length>4?w.replace(/(ings|ing|ies|ied|es|ed|s)$/,''):w;
+const WORDS=Object.fromEntries(PROGS.map(p=>[p.id,new Set(norm([p.t,p.alias,p.tag,p.hmw,p.tags.join(' '),p.pick,p.feat.join(' '),p.goals.join(' ')].join(' ')).split(' ').map(stem))]));
+const forAud=(p,b)=>b.level==='staff'?p.aud==='staff':p.aud==='students';
+function pickCfg(p,avail){
+ const ds=[...p.dur].sort((a,b)=>a.m-b.m);
+ if(!avail)return{cfg:ds[ds.length-1],longer:false};
+ const fit=ds.filter(d=>d.m<=avail);
+ return fit.length?{cfg:fit[fit.length-1],longer:false}:{cfg:ds[0],longer:true};
+}
+function score(p,b){
+ const out=' '+norm(b.outcome)+' ',toks=norm(b.outcome).split(' ').filter(w=>w&&!STOP.has(w)).map(stem);
+ let g=0;const hit=[];
+ for(const goal of p.goals){const n=norm(goal);if(n&&(out.includes(' '+n+' ')||out.includes(' '+n))){g+=n.includes(' ')?4:3;hit.push(goal)}}
+ for(const t of new Set(toks))if(!GENERIC.has(t)&&t.length>2&&WORDS[p.id].has(t))g+=1;
+ let s=g;if(b.format!=='Open'&&p.kinds.includes(b.format))s+=1.5;
+ if(b.level==='post'&&/post-secondary/i.test(p.for))s+=1;
+ const c=pickCfg(p,+b.time);if(c.longer)s-=1;
+ return{p,s,g,hit,...c};
+}
+function isVague(b){return norm(b.outcome).split(' ').filter(w=>w&&!STOP.has(w)&&!GENERIC.has(stem(w))&&!GENERIC.has(w)).length===0}
+const CLARIFY={q:'That goal could go a few directions. Which is closest to what you want students to do differently?',opts:['understand their strengths and use them on purpose','manage emotions, pressure and everyday decisions','study, revise and think more effectively','explore careers and plan their next step','lead a team and run projects','communicate, work together and connect with others']};
+const CLARIFY_STAFF={q:'Which of these is closest to what you want your staff to do differently?',opts:['connect across departments and work better as a team','bring practical new techniques into their lessons','lead improvement and make school values visible']};
+const clarifyFor=b=>b.level==='staff'?CLARIFY_STAFF:CLARIFY;
+const pickTxt=p=>p.pick.replace(/\.$/,'');
+function ruleWhy(r,b){
+ const p=r.p;let w=(r.hit.length?`Your brief mentions “${r.hit[0]}”. `:'')+`Pick ${p.t} if you ${pickTxt(p)}.`;
+ if(b.format!=='Open')w+=p.kinds.includes(b.format)?` It works as ${fmtTxt(b.format)}, as you asked.`:` It runs as a ${p.type.toLowerCase()} rather than ${fmtTxt(b.format)}.`;
+ return w;
+}
+function bestFeat(p,b){const t=new Set(norm(b.outcome).split(' ').map(stem));let bi=0,bs=-1;p.feat.forEach((x,i)=>{const n=norm(x).split(' ').map(stem).filter(w=>t.has(w)&&!STOP.has(w)).length;if(n>bs){bs=n;bi=i}});return bi}
+function rulePlan(b){
+ if(isVague(b))return{clarify:clarifyFor(b).q,options:clarifyFor(b).opts};
+ const sc=PROGS.filter(p=>forAud(p,b)).map(p=>score(p,b)).filter(r=>r.g>0).sort((a,c)=>c.s-a.s||c.g-a.g);
+ if(!sc.length)return{clarify:clarifyFor(b).q,options:clarifyFor(b).opts};
+ const top=Math.max(...sc.map(r=>r.g)),keep=sc.filter(r=>r.g>=Math.max(2,top*.3));
+ return{results:(keep.length?keep:sc).slice(0,3).map(r=>({p:r.p,cfg:r.cfg,longer:r.longer,why:ruleWhy(r,b),fi:bestFeat(r.p,b)}))};
+}
+
+/* ---------- AI planner (Claude on claude.ai, optional server endpoint elsewhere) ---------- */
+const sampleP=(()=>{try{return window.claude&&typeof window.claude.use==='function'?window.claude.use('sample').catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}})();
+function aiPrompt(b,pool){
+ return `You recommend AKTIVATE school programmes to a Singapore educator.
+Brief:
+- Role: ${b.role}
+- Format wanted: ${fmtTxt(b.format)}
+- Who is learning: ${levelTxt(b.level)}
+- Desired outcome, in the educator's words: "${b.outcome.replace(/"/g,"'")}"
+- Available time: ${timeTxt(b.time)}
+
+Catalogue entries. These are the only programmes you may recommend:
+${JSON.stringify(pool)}
+
+Rules:
+1. The stated outcome is the main matching signal. Then consider format and time. Use the "for" field as written and never claim a fit for a level it does not mention.
+2. Return up to 3 programmes, best first, only if they genuinely serve the outcome. Fewer is fine.
+3. Use only ids and minutes listed above. Pick the longest option that fits the available time. If none fits, pick the shortest and say in "why" that it needs more time than they have.
+4. "why": one or two plain sentences, at most 45 words, tying the programme to the educator's outcome. Use only facts from the entry.
+5. "feature": the index of the key feature in that entry most relevant to the outcome.
+6. If the outcome is too broad to match meaningfully, return no results and one short clarifying question in "clarify", with 3 or 4 short answer options that complete "I want them to...".
+Return only JSON, no prose: {"clarify":null,"options":[],"results":[{"id":"","minutes":0,"why":"","feature":0}]}`;
+}
+function validateAI(v,b){
+ if(!v||typeof v!=='object')return null;
+ const res=[],seen=new Set();
+ for(const r of Array.isArray(v.results)?v.results:[]){
+  const p=r&&BYID[r.id];if(!p||seen.has(p.id)||!forAud(p,b))continue;seen.add(p.id);
+  let cfg=p.dur.find(d=>d.m===Number(r.minutes));if(!cfg)cfg=pickCfg(p,+b.time).cfg;
+  const longer=+b.time>0&&cfg.m>+b.time;
+  const fi=Number.isInteger(r.feature)&&r.feature>=0&&r.feature<p.feat.length?r.feature:bestFeat(p,b);
+  res.push({p,cfg,longer,fi,why:typeof r.why==='string'&&r.why.trim()?r.why.trim().slice(0,320):ruleWhy({p,hit:[]},b)});
+  if(res.length===3)break;
+ }
+ if(res.length)return{results:res};
+ if(typeof v.clarify==='string'&&v.clarify.trim()){const o=(Array.isArray(v.options)?v.options:[]).filter(x=>typeof x==='string'&&x.trim()).slice(0,4).map(x=>x.trim().slice(0,90));return{clarify:v.clarify.trim().slice(0,220),options:o.length?o:clarifyFor(b).opts}}
+ return null;
+}
+async function aiPlan(b){
+ const ranked=PROGS.filter(p=>forAud(p,b)).map(p=>score(p,b)).sort((a,c)=>c.s-a.s);
+ const pool=(ranked[0]&&ranked[0].g>0?ranked.slice(0,14):ranked.slice(0,40)).map(({p})=>({id:p.id,title:p.t,card:cardName(p.card),type:p.type,for:p.for,pickThisIf:'you '+p.pick,question:p.hmw,features:p.feat,options:p.dur.map(d=>({minutes:d.m,label:d.l,notes:d.c}))}));
+ const s=await Promise.race([sampleP,new Promise(r=>setTimeout(()=>r(null),3000))]);
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),25000);
+ try{
+  let v=null;
+  if(s){
+   const prompt=aiPrompt(b,pool);
+   if(typeof s.json==='function')v=await s.json(prompt,{signal:ctrl.signal});
+   else{const r=await s(prompt,{signal:ctrl.signal});const m=String(r&&r.text||'').match(/\{[\s\S]*\}/);v=m?JSON.parse(m[0]):null}
+  }else if(CONFIG.aiEndpoint){
+   const r=await fetch(CONFIG.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brief:b,catalogue:pool}),signal:ctrl.signal});
+   v=r.ok?await r.json():null;
+  }else return null;
+  return validateAI(v,b);
+ }finally{clearTimeout(timer)}
+}
+
+/* ---------- results ---------- */
+const R=$('#results'),RB=$('#rbody');
+let runId=0;
+$('#brief').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const b=getBrief();
+ if(b.outcome.length<3){$('#err').textContent='Add a few words about what you want them to achieve.';F.outcome.focus();return}
+ save('aktivate.brief.v2',b);
+ const id=++runId,btn=$('#go');btn.disabled=true;btn.firstChild.textContent='Finding programmes ';
+ R.hidden=false;$('#rbadge').hidden=true;
+ $('#rsum').innerHTML=summary(b);
+ RB.innerHTML=`<div class="rgrid" aria-busy="true">${'<div class="skel"></div>'.repeat(3)}</div>`;
+ R.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+ let out=null,src='ai';
+ try{out=await aiPlan(b)}catch(err){out=null}
+ if(!out){out=rulePlan(b);src='rules'}
+ if(id!==runId)return;
+ btn.disabled=false;btn.firstChild.textContent='Find my programmes ';
+ renderResults(out,src,b);
+ $('#rh').focus({preventScroll:true});
+});
+function summary(b){return `${esc(cap(levelTxt(b.level)))} · ${esc(timeTxt(b.time))} · ${esc(fmtTxt(b.format))}. “${esc(b.outcome)}” <a href="#finder">Edit brief</a>`}
+function longerNote(cfg,b){const avail=+b.time;let t=`Needs more time than you have. Shortest option: ${cfg.l}. You have ${timeTxt(b.time)}.`;return `<span class="warn">${esc(t)}</span>`}
+function renderResults(out,src,b){
+ const bd=$('#rbadge');bd.hidden=false;
+ bd.lastChild.textContent=src==='ai'?'Planner picks · matched by AI from the catalogue':'Catalogue matches';
+ if(out.clarify){
+  RB.innerHTML=`<div class="qcard rv"><p>${esc(out.clarify)}</p><div class="chips">${out.options.map(o=>`<button class="chip" type="button" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+  return;
+ }
+ RB.innerHTML=`<div class="rgrid">${out.results.map((r,i)=>{
+  const p=r.p,C=CARD[p.card];
+  return `<article class="rc rv" style="${cv(p.card)};--i:${i}">
+   ${p.img?`<div class="top ph"><div class="rimg">${media(p)}</div><div class="tt"><div class="k">${esc(cardName(p.card))}</div><h3>${esc(p.t)}</h3></div></div>`:`<div class="top"><div class="ar">${art(p.id+'r',3,3,C.c)}</div><div class="k">${esc(cardName(p.card))}</div><h3>${esc(p.t)}</h3></div>`}
+   <div class="bd"><p class="st">${esc(p.tag)}</p>
+    <dl><div><dt>Why it fits</dt><dd>${esc(r.why)}</dd></div>
+     <div><dt>Format</dt><dd class="dur">${esc(r.cfg.l)}${r.longer?longerNote(r.cfg,b):''}</dd></div>
+     <div><dt>A key feature</dt><dd>${esc(p.feat[r.fi||0])}</dd></div>
+     <div><dt>For</dt><dd>${esc(p.for)}</dd></div></dl>
+    <div class="ft"><a class="btn sm sec" href="#${p.slug}">View programme</a>${saveBtn(p,r.cfg.m)}</div></div></article>`}).join('')}</div>`;
+ updateSaved();
+}
+RB.addEventListener('click',e=>{const o=e.target.closest('[data-opt]');if(o){setBrief({outcome:o.dataset.opt},true);$('#brief').requestSubmit()}});
+
+/* ---------- start here ---------- */
+{
+ const T=$('#strack'),DOTS=$('#sdots'),ST=$('#start'),N=START.length,DUR=6500;
+ T.innerHTML=START.map((x,i)=>{const p=BYID[x.id];return `<article class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${N}" style="${cv(p.card)}">
+  <div><p class="slab">If you’re looking to…</p><p class="sdesc">${esc(x.d)}</p>
+   <div class="sprog"><a class="sname" href="#${p.slug}">${esc(x.t)}</a><p class="sline">${esc(x.l)}</p><span class="scard"><i></i>${esc(cardName(p.card))}</span></div></div>
+  <div class="smedia"><img src="${SIMG[x.img]}" alt="${esc(x.alt)}" loading="lazy" decoding="async"></div></article>`}).join('');
+ DOTS.innerHTML=START.map((x,i)=>`<button class="sdot" type="button" aria-label="Slide ${i+1}: ${esc(x.t)}"><span></span></button>`).join('');
+ ST.style.setProperty('--dur',DUR+'ms');
+ const slides=$$('.slide',T),dots=$$('.sdot',DOTS);
+ let si=-1,playing=!reduced,hold=false,seen=false,timer=null;
+ if(!playing)ST.classList.add('stopped');
+ const step=()=>T.clientWidth+16;
+ function tick(){clearTimeout(timer);if(playing&&!hold&&seen&&!document.hidden)timer=setTimeout(()=>go(si+1),DUR)}
+ function setActive(i){if(i===si)return;si=i;slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.toggleAttribute('inert',k!==i)});dots.forEach((d,k)=>{d.setAttribute('aria-current',k===i);const sp=d.firstChild;sp.style.animation='none';void sp.offsetWidth;sp.style.animation=''});tick()}
+ function go(i){const k=(i+N)%N;T.scrollTo({left:k*step(),behavior:reduced?'auto':'smooth'});setActive(k)}
+ let st;T.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const k=Math.round(T.scrollLeft/step());if(k!==si)setActive(Math.max(0,Math.min(N-1,k)))},90)},{passive:true});
+ $('#sPrev').onclick=()=>go(si-1);$('#sNext').onclick=()=>go(si+1);
+ dots.forEach((d,k)=>d.onclick=()=>go(k));
+ T.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(si+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(si-1)}});
+ $('#sPlay').onclick=()=>{playing=!playing;ST.classList.toggle('stopped',!playing);$('#sPlay').setAttribute('aria-label',playing?'Pause slides':'Play slides');$('#sPlayIco').setAttribute('d',playing?'M5 3v10M11 3v10':'M5 3l8 5-8 5z');if(playing){const sp=dots[si].firstChild;sp.style.animation='none';void sp.offsetWidth;sp.style.animation=''}tick()};
+ if(!playing){$('#sPlay').setAttribute('aria-label','Play slides');$('#sPlayIco').setAttribute('d','M5 3l8 5-8 5z')}
+ const setHold=v=>{hold=v;ST.classList.toggle('paused',v);tick()};
+ ST.addEventListener('mouseenter',()=>setHold(true));ST.addEventListener('mouseleave',()=>{if(!ST.contains(document.activeElement))setHold(false)});
+ ST.addEventListener('focusin',()=>setHold(true));ST.addEventListener('focusout',e=>{if(!ST.contains(e.relatedTarget))setHold(false)});
+ document.addEventListener('visibilitychange',tick);
+ addEventListener('resize',()=>{T.scrollTo({left:si*step(),behavior:'auto'})});
+ const io=new IntersectionObserver(es=>{seen=es[0].isIntersecting;ST.classList.toggle('paused',!seen||hold);tick()},{threshold:.4});io.observe(ST);
+ setActive(0);
+}
+
+/* ---------- catalogue ---------- */
+$('#tabs').innerHTML=`<button class="tab" type="button" data-tab="all" aria-pressed="true">All programmes</button>`+ORDER.map(k=>`<button class="tab" type="button" data-tab="${k}" style="${cv(k)}" aria-pressed="false"><i></i>${esc(cardName(k))}</button>`).join('');
+$('#ftype').insertAdjacentHTML('beforeend',KINDS.map(t=>`<option>${esc(t)}</option>`).join(''));
+const hay=Object.fromEntries(PROGS.map(p=>[p.id,norm([p.t,p.alias,p.sparkTitle||'',p.tag,p.tags.join(' '),p.type,cardName(p.card),p.pick,p.for,p.goals.join(' ')].join(' '))]));
+const DURF={s:d=>d.m<=90,m:d=>d.m>=120&&d.m<=180,h:d=>d.m===240,d:d=>d.m===360,x:d=>d.m>=720};
+function match(p){
+ if(S.tab!=='all'&&p.card!==S.tab)return false;
+ if(S.type!=='any'&&!p.kinds.includes(S.type))return false;
+ if(S.dur!=='any'&&!p.dur.some(DURF[S.dur]))return false;
+ const q=norm(S.q);if(q&&!q.split(' ').every(w=>hay[p.id].includes(w)))return false;
+ return true;
+}
+function saveBtn(p,m){const on=isSaved(p.id);return `<button class="btn sm sec save" type="button" data-save="${p.id}"${m?` data-m="${m}"`:''} aria-pressed="${on}" aria-label="${on?'Saved':'Save'} ${esc(p.t)}"><svg aria-hidden="true"><use href="#${on?'i-check':'i-plus'}"/></svg><span>${on?'Saved':'Save'}</span></button>`}
+function card(p,i,w){
+ const big=w>1;
+ return `<article class="pc enter${big?' w'+w:''}" id="card-${p.slug}" style="${cv(p.card)};--i:${i}">
+  <div class="ar${p.img?' ph':''}">${media(p,6,big?5:3)}</div>
+  <div class="bd"><div class="k"><i></i>${esc(p.type)}${p.sig?' <span class="star">Signature</span>':big?' <span class="star">Featured</span>':''}</div>
+   <h4>${esc(p.t)}</h4>${p.alias?`<p class="alias">${esc(p.alias)}</p>`:''}<p class="tl">${esc(p.tag)}</p>
+   <p class="oc"><b>PICK THIS IF YOU</b>${esc(p.pick)}</p>
+   <p class="tagl">${esc(p.tags.slice(0,big?5:3).join(' · '))}</p>
+   <div class="durs" aria-label="Formats">${p.dur.map(d=>`<span>${esc(d.s)}</span>`).join('')}</div>
+   <div class="ft"><a class="btn sm sec" href="#${p.slug}">View programme</a>${saveBtn(p)}</div></div></article>`;
+}
+function renderCat(){
+ const list=PROGS.filter(match),plain=!S.q&&S.dur==='any'&&S.type==='any';
+ $$('#tabs .tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.tab===S.tab));
+ $('#cnt').textContent=`${list.length} of ${PROGS.length} programmes`;
+ $('#reset').hidden=plain&&S.tab==='all';
+ if(!list.length){
+  $('#shelves').innerHTML=`<div class="empty"><h3>No programmes match.</h3><p>Try a different word or clear a filter. Search covers programme names, tags and topics.</p><button class="btn pri" type="button" data-reset>Reset filters</button></div>`;return;
+ }
+ let n=0;
+ $('#shelves').innerHTML=ORDER.map(k=>{
+  const items=list.filter(p=>p.card===k);if(!items.length)return'';
+  const C=CARD[k],total=PROGS.filter(p=>p.card===k).length;
+  const ordered=plain?[...items].sort((a,b)=>(b.fe||0)-(a.fe||0)):items;
+  const feat=PROGS.find(p=>p.card===k&&p.fe);
+  const r=ordered.length-1,w=!plain||!ordered[0].fe?1:(r%3===1?2:3);
+  const open=S.open.has(k);
+  return `<section class="pillar${open?' open':''}" id="pillar-${k}" style="${cv(k)}" aria-labelledby="ph-${k}" data-count="${items.length===total?total:items.length+' of '+total}">
+   <div class="pcard enter" style="--i:${n++}"><p class="L" aria-hidden="true">${C.L}</p>
+    <div><h3 id="ph-${k}">${esc(C.name)}<small>${esc(C.sub)}</small></h3><p class="tg">${esc(C.tag)}</p><p class="in">${esc(C.intro)}</p>
+     <div class="mt">${feat?`<span>${feat.sig?'Signature':'Featured'}: ${esc(feat.t)}</span>`:''}</div>
+     <button class="explore" type="button" data-toggle="${k}" aria-expanded="${open}" aria-controls="shelf-${k}"><span class="lbl">${open?'Hide programmes':`Explore ${items.length===total?total:items.length+' of '+total} programmes`}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div>
+    ${C.img?`<div class="ar ph"><img src="${C.img}" alt="${esc(C.alt)}" loading="lazy" decoding="async"></div>`:`<div class="ar">${art('card'+k,4,4,C.c)}</div>`}</div>
+   <div class="shelfwrap" id="shelf-${k}"${open?'':' inert'}><div><div class="shelf"><div class="grid">${ordered.map((p,j)=>card(p,n++,j===0?w:1)).join('')}</div></div></div></div></section>`;
+ }).join('');
+}
+function openMatches(){const plain=!S.q&&S.dur==='any'&&S.type==='any';S.open=new Set(plain?(S.tab==='all'?[]:[S.tab]):ORDER)}
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;openMatches();renderCat()}});
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;openMatches();renderCat()},140)});
+$('#fdur').addEventListener('change',e=>{S.dur=e.target.value;openMatches();renderCat()});
+$('#ftype').addEventListener('change',e=>{S.type=e.target.value;openMatches();renderCat()});
+function resetFilters(){S.tab='all';S.q='';S.dur='any';S.type='any';S.open=new Set();$('#q').value='';$('#fdur').value='any';$('#ftype').value='any';renderCat()}
+$('#reset').addEventListener('click',resetFilters);
+$('#shelves').addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetFilters();const b=e.target.closest('[data-toggle]');if(b)toggleSection(b.dataset.toggle)});
+function toggleSection(k){
+ const sec=$('#pillar-'+k),b=sec.querySelector('[data-toggle]'),wrap=sec.querySelector('.shelfwrap'),open=!sec.classList.contains('open');
+ sec.classList.toggle('open',open);b.setAttribute('aria-expanded',open);wrap.toggleAttribute('inert',!open);
+ b.querySelector('.lbl').textContent=open?'Hide programmes':`Explore ${sec.dataset.count} programmes`;
+ if(open){S.open.add(k);$$('.pc',wrap).forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter')})}
+ else{S.open.delete(k);const top=sec.getBoundingClientRect().top;if(top<0)sec.scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'})}
+}
+function goPillar(k){S.tab=k;S.open=new Set([k]);renderCat();$('#catalogue').scrollIntoView({behavior:reduced?'auto':'smooth'})}
+$('#deck').addEventListener('click',e=>{const b=e.target.closest('[data-pill]');if(b)goPillar(b.dataset.pill)});
+$('#strip').addEventListener('click',e=>{const b=e.target.closest('[data-pill]');if(b)goPillar(b.dataset.pill)});
+
+/* ---------- shortlist ---------- */
+function persist(){save('aktivate.shortlist.v2',S.saved);updateSaved();updateMail()}
+function mailParts(){
+ const b=getBrief(),who=cap(levelTxt(b.level)),goal=b.outcome?b.outcome.replace(/\.$/,''):'';
+ const subject=`Programme enquiry: ${who}${goal?' · '+(goal.length>60?goal.slice(0,57)+'…':goal):''}`;
+ const progs=S.saved.length?S.saved.map((x,i)=>{const p=BYID[x.id],d=p.dur.find(d=>d.m===x.m);return `${i+1}. ${p.t} (${cardName(p.card)}) · ${d?d.l:'format to decide'}`}).join('\n'):'No programmes shortlisted yet. I’d welcome your recommendations.';
+ const body=`Hi Ridhwan,
+
+I’d like to discuss a programme for my ${b.level==='staff'?'staff':'students'} with Aktivate. Here’s my planning brief from the programme finder.
+
+Who is learning: ${who}
+What we’re looking for: ${cap(fmtTxt(b.format))}
+What we want them to be able to do: ${goal||'(to discuss)'}
+Time available: ${cap(timeTxt(b.time))}
+
+Programmes I’m interested in:
+${progs}
+
+Preferred dates or term:
+Approximate number of participants:
+
+Could we arrange a time to talk this through?
+
+Thank you,
+[Your name]
+${b.role==='Other'?'[Your role]':b.role}, [School name]
+[Phone number]`;
+ return {to:CONFIG.enquiryEmail,subject,body};
+}
+function updateMail(){
+ const m=mailParts(),q=`subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+ const a=$('#mailGo');if(!a)return;
+ a.href=`mailto:${m.to}?${q}`;
+ $('#mailGmail').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(m.to)}&su=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+ $('#mailOutlook').href=`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(m.to)}&subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+}
+function toggleSave(id,m){
+ const i=S.saved.findIndex(x=>x.id===id);
+ if(i>-1){const removed=S.saved.splice(i,1)[0];persist();toast(`Removed ${BYID[id].t}`,'Undo',()=>{S.saved.splice(i,0,removed);persist();renderList()})}
+ else{S.saved.push({id,m:m||null});persist();toast(`Saved ${BYID[id].t} to your shortlist`)}
+ renderList();
+}
+function updateSaved(){
+ const c=$('#navCount');c.textContent=S.saved.length;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),220);
+ $$('[data-save]').forEach(b=>{const on=isSaved(b.dataset.save);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Saved ':'Save ')+BYID[b.dataset.save].t);b.querySelector('span').textContent=on?'Saved':'Save';b.querySelector('use').setAttribute('href',on?'#i-check':'#i-plus')});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b&&!b.closest('#detail'))toggleSave(b.dataset.save,+b.dataset.m||null)});
+function briefText(){
+ const b=getBrief(),lines=['AKTIVATE · Planning brief','',`Prepared by: ${b.role==='Other'?'Educator':b.role}`,`Who is learning: ${cap(levelTxt(b.level))}`,`Looking for: ${cap(fmtTxt(b.format))}`,`Intended outcome: ${b.outcome||'(not stated)'}`,`Available time: ${cap(timeTxt(b.time))}`,'','Shortlist:'];
+ if(!S.saved.length)lines.push('(no programmes saved yet)');
+ S.saved.forEach((x,i)=>{const p=BYID[x.id],d=p.dur.find(d=>d.m===x.m);lines.push(`${i+1}. ${p.t} (${cardName(p.card)})`,`   ${d?d.l+(d.c?' — '+d.c:''):'Format to decide'}`)});
+ return lines.join('\n');
+}
+function renderList(){
+ const L=$('#list'),b=getBrief();
+ const items=S.saved.map(x=>{const p=BYID[x.id];return `<li style="${cv(p.card)}"><span class="dot"></span><div><b>${esc(p.t)}</b><span class="s2">${esc(cardName(p.card))}</span>
+  <label>Format <select data-sdur="${p.id}"><option value="">To decide</option>${p.dur.map(d=>`<option value="${d.m}"${x.m===d.m?' selected':''}>${esc(d.l)}</option>`).join('')}</select></label></div>
+  <button class="rm" type="button" data-rm="${p.id}" aria-label="Remove ${esc(p.t)}">Remove</button></li>`}).join('');
+ const enq=`<a class="btn pri" id="mailGo" href="mailto:${esc(CONFIG.enquiryEmail)}">Discuss this brief with AKTIVATE</a><p class="note mailnote">Opens a ready-to-send email to <a href="mailto:${esc(CONFIG.enquiryEmail)}">${esc(CONFIG.enquiryEmail)}</a> in your email app. Use the web? Write it in <a id="mailGmail" href="#" target="_blank" rel="noopener">Gmail</a> or <a id="mailOutlook" href="#" target="_blank" rel="noopener">Outlook</a>.</p>`;
+ L.innerHTML=`<div class="dtop"><b id="lTitle">My Shortlist · ${S.saved.length}</b><button class="x" type="button" data-close aria-label="Close shortlist"><svg><use href="#i-x"/></svg></button></div>
+ <div class="dbody"><div class="bsum"><p><strong>Planning for</strong> ${esc(levelTxt(b.level))} · ${esc(timeTxt(b.time))} · ${esc(fmtTxt(b.format))}</p><p>“${esc(b.outcome||'No outcome stated yet')}” <a href="#finder" data-close>Edit brief</a></p></div>
+ ${S.saved.length?`<ul class="sli">${items}</ul>`:`<p class="sempty">Nothing saved yet. Save programmes from your recommendations or the catalogue, then choose a format here.</p>`}<div id="manual"></div></div>
+ <div class="dft"><button class="btn sec" type="button" id="copyBrief">Copy planning brief</button>${enq}</div>`;
+ updateMail();
+}
+$('#list').addEventListener('change',e=>{const s=e.target.closest('[data-sdur]');if(s){const x=S.saved.find(x=>x.id===s.dataset.sdur);if(x){x.m=+s.value||null;persist()}}});
+$('#list').addEventListener('click',async e=>{
+ const r=e.target.closest('[data-rm]');if(r){toggleSave(r.dataset.rm);return}
+ if(e.target.closest('#copyBrief')){
+  const t=briefText();
+  try{await navigator.clipboard.writeText(t);toast('Planning brief copied')}
+  catch(err){$('#manual').innerHTML=`<div class="dsec"><h3>Copy the brief</h3><p>Copying isn’t allowed here. Select the text below and copy it.</p><textarea class="manual" readonly>${esc(t)}</textarea></div>`;const ta=$('#manual textarea');ta.focus();ta.select()}
+ }
+});
+
+/* ---------- detail ---------- */
+function renderDetail(p){
+ const C=CARD[p.card],x=S.saved.find(x=>x.id===p.id),sel=x&&x.m?x.m:pickCfg(p,+F.time.value).cfg.m;
+ $('#detail').setAttribute('style',cv(p.card));
+ $('#detail').innerHTML=`<div class="dtop"><b>${esc(cardName(p.card))}</b><button class="x" type="button" data-close aria-label="Close programme"><svg><use href="#i-x"/></svg></button></div>
+ <div class="dbody">${p.img?`<div class="dhero ph"><div class="dimg">${media(p)}</div><div class="dtxt">`:`<div class="dhero"><div class="ar">${art(p.id+'d',3,5,C.c)}</div><div>`}<div class="k">${esc(p.type)}${p.sig?' · Signature':''}</div><h2 id="dTitle">${esc(p.t)}</h2><p class="tl">${esc(p.tag)}</p>${p.alias?`<p class="al">${esc(p.alias)}</p>`:''}</div></div>
+  <div class="dsec"><p class="hmw">${esc(p.hmw)}</p><p class="pick"><b>PICK THIS IF YOU</b>${esc(p.pick)}</p>
+   <div class="tchips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+  <div class="dsec"><dl class="facts"><dt>For</dt><dd>${esc(p.for)}</dd><dt>Format</dt><dd>${esc(p.format)}</dd></dl></div>
+  <div class="dsec syn"><h3>Synopsis</h3>${p.syn.split(/\n\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+  <div class="dsec"><h3>Key features</h3><ul>${p.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+  <div class="dsec"><h3 id="cfgH">Choose a format</h3><div class="cfgs" role="radiogroup" aria-labelledby="cfgH">${p.dur.map(d=>`<label class="cfg"><input type="radio" name="cfg" value="${d.m}"${d.m===sel?' checked':''}><b>${esc(d.l)}</b><span>${esc(d.c)}</span></label>`).join('')}</div></div>
+ </div>
+ <div class="dft"><button class="btn pri" type="button" id="dSave">${x?'Update format':'Save with this format'}</button>${x?`<button class="btn sec" type="button" id="dRemove">Remove from shortlist</button>`:''}</div>`;
+ $('#dSave').onclick=()=>{const m=+$('#detail input[name=cfg]:checked').value,y=S.saved.find(y=>y.id===p.id),d=p.dur.find(d=>d.m===m);if(y){y.m=m;persist();toast('Format updated')}else{S.saved.push({id:p.id,m});persist();toast(`Saved ${p.t} · ${d.s}`)}renderList();renderDetail(p);$('#dSave').focus()};
+ const rm=$('#dRemove');if(rm)rm.onclick=()=>{toggleSave(p.id);renderDetail(p);$('#dSave').focus()};
+}
+
+/* ---------- drawers, routing ---------- */
+let openEl=null,lastFocus=null,keepY=0;
+function openDrawer(el){
+ if(openEl&&openEl!==el)openEl.classList.remove('on');
+ if(!openEl){lastFocus=document.activeElement;keepY=scrollY}
+ openEl=el;document.documentElement.classList.add('lock');$('#scrim').classList.add('on');el.classList.add('on');
+ setTimeout(()=>{const c=el.querySelector('[data-close]');c&&c.focus({preventScroll:true})},60);
+}
+function closeDrawer(fromHash){
+ if(!openEl)return;openEl.classList.remove('on');openEl=null;
+ $('#scrim').classList.remove('on');document.documentElement.classList.remove('lock');
+ if(!fromHash&&location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ scrollTo(0,keepY);
+ if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+}
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ if(BYID[h]){renderDetail(BYID[h]);openDrawer($('#detail'))}
+ else if(h==='shortlist'){renderList();openDrawer($('#list'))}
+ else if(openEl)closeDrawer(true);
+}
+addEventListener('hashchange',route);
+$('#openList').addEventListener('click',()=>{renderList();openDrawer($('#list'))});
+$('#scrim').addEventListener('click',()=>closeDrawer());
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c&&c.closest('.drawer')){if(c.tagName!=='A')e.preventDefault();closeDrawer(c.tagName==='A')}});
+document.addEventListener('keydown',e=>{
+ if(!openEl)return;
+ if(e.key==='Escape'){e.preventDefault();closeDrawer()}
+ if(e.key==='Tab'){const f=$$('a[href],button:not([disabled]),select,input,textarea,[tabindex]:not([tabindex="-1"])',openEl).filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+
+/* ---------- toast ---------- */
+let tt;function toast(msg,act,fn){const T=$('#toast'),A=$('#toastAct');$('#toastMsg').textContent=msg;A.textContent=act||'';A.onclick=fn?()=>{fn();T.classList.remove('on')}:null;T.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('on'),act?5000:2800)}
+
+renderCat();updateSaved();renderList();route();
+}
+</script>
+</body>
+</html>
